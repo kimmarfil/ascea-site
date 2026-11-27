@@ -77,7 +77,16 @@
       if (!res.ok) return fail(res.d);
       var name = esc(res.d.student);
       if (res.d.done) return show('<p>You already approved Ascea for <b>' + name + '</b>. Nothing more to do.</p>');
+      // Who this is about, as the child entered it, so a real parent notices if something is off.
+      var facts = [res.d.grade ? 'Grade ' + esc(res.d.grade) : '', res.d.province ? esc(res.d.province) : ''].filter(Boolean).join(' · ');
+      var who = facts
+        ? '<div class="who" style="border:1px solid rgba(15,27,45,0.12);border-radius:16px;padding:14px 16px;margin-bottom:16px">' +
+          '<div style="font-size:13px;color:#56667A">You’re approving for</div>' +
+          '<div style="font-size:18px;font-weight:600;margin-top:2px">' + name + ' · ' + facts + '</div>' +
+          '<div style="font-size:14px;color:#56667A;margin-top:6px">Not your child, or the grade or province is wrong? Don’t approve. Check with your child first.</div></div>'
+        : '';
       show(
+        who +
         '<p><b>' + name + '</b> is 13 or younger, so Ascea needs a parent or guardian to approve before their stories are backed up or sent to the AI.</p>' +
         '<ul><li>Stories, saved scholarships and applications are backed up in Canada (Montreal).</li>' +
         '<li>Story text is sent to Anthropic\'s Claude AI (United States) only to suggest tags and draft essays. It isn\'t used to train AI.</li>' +
