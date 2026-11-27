@@ -116,8 +116,8 @@ section[tabindex="-1"]:focus { outline: none; }
 /* Photo row */
 .photo-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .photo-row figure { margin: 0; position: relative; border-radius: var(--radius); overflow: hidden; aspect-ratio: 3 / 4; background: var(--night-2); }
-.photo-row img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
-.photo-row figcaption { position: absolute; inset: auto 0 0 0; padding: 56px 22px 22px; background: linear-gradient(to top, rgba(7, 15, 26, .94) 30%, transparent); color: var(--text-dark); font-size: 15px; line-height: 1.5; }
+.photo-row img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.photo-row figcaption { position: absolute; inset: auto 0 0 0; padding: 120px 22px 22px; background: linear-gradient(to top, rgba(7, 15, 26, .92) 0%, rgba(7, 15, 26, .8) 30%, rgba(7, 15, 26, .45) 62%, rgba(7, 15, 26, .12) 85%, transparent 100%); color: var(--text-dark); font-size: 15px; line-height: 1.5; }
 .photo-row figcaption b { display: block; color: var(--cloud); font: 600 19px/1.25 var(--display); margin-bottom: 4px; }
 
 /* Split sections */
