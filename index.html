@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ascea: turn what you do into scholarships</title>
-<meta name="description" content="Ascea helps Canadian high-school students log what they do, plan their school week, match real scholarships and draft applications in their own words. Use it on the web now; coming to iPhone.">
+<meta name="description" content="Ascea helps Canadian high-school students log what they do, plan their school week, match real scholarships and draft applications in their own words. Use it now in any browser; the iPhone app is coming soon.">
 <link rel="canonical" href="https://ascea.ca/">
 <meta name="theme-color" content="#070F1A">
 <meta property="og:type" content="website">
@@ -20,9 +20,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="styles.css?v=6">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"MobileApplication","name":"Ascea","operatingSystem":"iOS","applicationCategory":"EducationApplication","description":"Log what you do, plan your school week, match real Canadian scholarships and draft applications in your own words.","url":"https://ascea.ca/","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"publisher":{"@type":"Organization","name":"KGM Studio","url":"https://kgmstudio.ca/"}}
+{"@context":"https://schema.org","@type":"WebApplication","name":"Ascea","browserRequirements":"Any modern web browser","operatingSystem":"Any (web browser). iPhone app coming soon.","applicationCategory":"EducationApplication","installUrl":"https://app.ascea.ca/","description":"Log what you do, plan your school week, match real Canadian scholarships and draft applications in your own words.","url":"https://ascea.ca/","offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"publisher":{"@type":"Organization","name":"KGM Studio","url":"https://kgmstudio.ca/"}}
 </script>
 </head>
 <body>
@@ -45,23 +45,21 @@
 <main id="main">
 
 <section class="hero dark">
-  <div class="wrap hero-in">
-    <div class="hero-copy">
-      <p class="kicker"><span class="dot"></span>Now on the web · Coming to iPhone</p>
-      <h1>Turn what you do into <em>scholarships.</em></h1>
-      <p class="lead">Ascea helps Canadian high-school students log the things they do, keep their school week on track, match real scholarships, and draft applications in their own words.</p>
-      <div class="ctas">
-        <a class="btn" href="https://app.ascea.ca/">Open the web app</a>
-        <a class="btn ghost" href="#how">See how it works</a>
-      </div>
-      <p class="fine">For Grades 9 to 12, anywhere in Canada. Free to start, with a read-only view for parents.</p>
+  <div class="wrap hero-center">
+    <p class="kicker"><span class="dot"></span>Use it in any browser · iPhone app coming soon</p>
+    <h1>Turn what you do into <em>scholarships.</em></h1>
+    <p class="lead">Ascea helps Canadian high-school students log the things they do, keep their school week on track, match real scholarships, and draft applications in their own words.</p>
+    <div class="ctas">
+      <a class="btn" href="https://app.ascea.ca/">Open Ascea</a>
+      <a class="btn ghost" href="#how">See how it works</a>
     </div>
-    <div class="hero-phones" aria-hidden="true">
-      <figure class="phone back"><img src="assets/screens/03-scholarship-matches.jpg" width="600" height="1298" alt=""></figure>
-      <figure class="phone front"><img src="assets/screens/08-home-light.jpg" width="600" height="1298" alt=""></figure>
-    </div>
+    <p class="fine">Free to start. Works on a computer, a tablet or your phone's browser, for Grades 9 to 12 anywhere in Canada.</p>
   </div>
   <div class="wrap">
+    <div class="stage">
+      <figure class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>app.ascea.ca</span></div><img src="assets/screens/web-home.jpg" width="1600" height="1000" alt="Ascea in a web browser: today's classes, the week in hours and stories, a good scholarship match and what's coming up"></figure>
+      <figure class="phone stage-phone"><img src="assets/screens/08-home-light.jpg" width="600" height="1298" loading="lazy" alt="Ascea on a phone: the same Home screen"></figure>
+    </div>
     <ul class="facts">
       <li><b>170+</b><span>scholarships from official pages</span></li>
       <li><b>13</b><span>provinces and territories</span></li>
@@ -82,7 +80,7 @@
         <figure class="phone"><img src="assets/screens/01-capture-light.jpg" width="600" height="1298" loading="lazy" alt="Ascea's capture screen: What did you do today? with a large Tap to talk button"></figure>
         <span class="num">1</span>
         <h3>Tell your story</h3>
-        <p>Tap the + and just say what you did, type it, or snap a certificate. Ascea suggests a title, the skills you showed and the hours it took. You can change anything.</p>
+        <p>Just say what you did, type it, or add a photo of a certificate. Ascea suggests a title, the skills you showed and the hours it took. You can edit any story later.</p>
       </article>
       <article class="step">
         <figure class="phone"><img src="assets/screens/03-scholarship-matches-light.jpg" width="600" height="1298" loading="lazy" alt="Scholarships picked for a Grade 11 student in Ontario, with amounts and due dates"></figure>
@@ -94,7 +92,7 @@
         <figure class="phone"><img src="assets/screens/05-essay-draft-light.jpg" width="600" height="1298" loading="lazy" alt="An essay draft built from the student's own stories, ready to edit"></figure>
         <span class="num">3</span>
         <h3>Draft in your own words</h3>
-        <p>Pick the stories that fit the question and get a first draft built only from what you did, in English or French. Then edit until it sounds like you.</p>
+        <p>Pick the stories that fit the question and get a first draft built only from what you did, in English or French. Make it shorter or more like you in one tap, then edit until it's yours.</p>
       </article>
     </div>
   </div>
@@ -115,8 +113,23 @@
   </div>
 </section>
 
+<section class="tint" id="web">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">On a computer</p>
+      <h2>Room to think, and room to write</h2>
+      <p class="lead">Open <a href="https://app.ascea.ca/">app.ascea.ca</a> on a laptop and Ascea spreads out: your stories beside the one you're reading, and the question, your draft and what the scholarship looks for side by side.</p>
+    </div>
+    <div class="duo">
+      <figure class="shot"><figure class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>app.ascea.ca</span></div><img src="assets/screens/web-stories-light.jpg" width="1600" height="1000" loading="lazy" alt="Stories on a computer: cards grouped by month, filtered by skill, with the open story and the scholarships it fits beside them"></figure><figcaption><b>Every story in one place.</b> Filter by skill, switch to a timeline, and edit any story when you remember more.</figcaption></figure>
+      <figure class="shot"><figure class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>app.ascea.ca</span></div><img src="assets/screens/web-essay-light.jpg" width="1600" height="1000" loading="lazy" alt="The essay drafter on a computer: the question and chosen stories on the left, the draft in the middle, what the scholarship looks for on the right"></figure><figcaption><b>Write with everything in view.</b> Pick stories, get a draft, then make it shorter or sound more like you.</figcaption></figure>
+    </div>
+    <p class="center small-print">Same account everywhere: what you add on a computer is on your phone too. Search with <kbd>/</kbd>, and a bell keeps deadlines and homework in view.</p>
+  </div>
+</section>
+
 <section class="light" id="planner">
-  <div class="wrap split">
+  <div class="wrap split wide-media">
     <div class="copy">
       <p class="eyebrow">Planner</p>
       <h2>Your school week, day by day</h2>
@@ -126,17 +139,18 @@
         <li>To-dos, tests, events and notes, each linked to a class if you like.</li>
         <li>Reminders the evening before, the morning of, an hour before or right on time.</li>
         <li>Study plans that turn a test or project into small daily steps.</li>
+        <li>On a computer, the whole week at a glance: every class, test and to-do.</li>
       </ul>
     </div>
-    <div class="pair" aria-hidden="true">
-      <figure class="phone back"><img src="assets/screens/15-study-plan-light.jpg" width="600" height="1298" loading="lazy" alt=""></figure>
-      <figure class="phone front"><img src="assets/screens/12-planner-day-light.jpg" width="600" height="1298" loading="lazy" alt=""></figure>
+    <div class="combo" aria-hidden="true">
+      <figure class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>app.ascea.ca</span></div><img src="assets/screens/web-planner-light.jpg" width="1600" height="1000" loading="lazy" alt=""></figure>
+      <figure class="phone combo-phone"><img src="assets/screens/12-planner-day-light.jpg" width="600" height="1298" loading="lazy" alt=""></figure>
     </div>
   </div>
 </section>
 
 <section class="tint">
-  <div class="wrap split flip">
+  <div class="wrap split flip wide-media">
     <div class="copy">
       <p class="eyebrow">Scholarships</p>
       <h2>Everything you need to actually apply</h2>
@@ -144,33 +158,36 @@
       <ul class="ticks">
         <li>"Only for" flags awards limited to some students, like children of a company's employees, so nobody misses one their family qualifies for.</li>
         <li>A checklist for every application, and a ready-to-send request for a reference letter.</li>
+        <li>On a computer, a sortable table of every award, with the details beside it.</li>
         <li>Deadline reminders a week before and the day before.</li>
         <li>Details re-checked against the official pages automatically. New awards are added every month after a person reviews them.</li>
       </ul>
     </div>
-    <div class="pair" aria-hidden="true">
-      <figure class="phone back"><img src="assets/screens/09-applications-light.jpg" width="600" height="1298" loading="lazy" alt=""></figure>
-      <figure class="phone front"><img src="assets/screens/04-scholarship-detail-light.jpg" width="600" height="1298" loading="lazy" alt=""></figure>
+    <div class="combo" aria-hidden="true">
+      <figure class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>app.ascea.ca</span></div><img src="assets/screens/web-scholarship-detail-light.jpg" width="1600" height="1000" loading="lazy" alt=""></figure>
+      <figure class="phone combo-phone"><img src="assets/screens/04-scholarship-detail-light.jpg" width="600" height="1298" loading="lazy" alt=""></figure>
     </div>
   </div>
 </section>
 
 <section class="dark" id="parents">
-  <div class="wrap split">
+  <div class="wrap split wide-media">
     <div class="copy">
       <p class="eyebrow">For parents</p>
       <h2>Follow along <em>without hovering.</em></h2>
       <p class="lead">Parents get their own read-only view: hours logged, applications, upcoming deadlines and the scholarship money their child is a strong fit for.</p>
       <ul class="ticks">
         <li>Link up either way: your child shares a code, or you send them an invite they can accept.</li>
-        <li>The week ahead: if your child shares their planner, see homework and tests coming up, with a Sunday reminder. Their notes stay private.</li>
+        <li>The week ahead: if your child shares their planner, see homework and tests coming up, and get it by email every Sunday if you like. Their notes stay private.</li>
+        <li>Send your child a short note, like a good-luck before a test. You'll see when they've read it.</li>
         <li>Story text is shared only if your child turns it on. Parents can't change anything.</li>
         <li>Students 13 and younger need a parent's approval, confirmed by email, before anything is backed up or sent to the AI.</li>
-        <li>Follow several children and switch between them.</li>
+        <li>A family dashboard on a computer: follow several children and switch between them.</li>
       </ul>
     </div>
-    <div class="solo" aria-hidden="true">
-      <figure class="phone"><img src="assets/screens/06-parent-view-light.jpg" width="600" height="1298" loading="lazy" alt=""></figure>
+    <div class="combo" aria-hidden="true">
+      <figure class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>app.ascea.ca</span></div><img src="assets/screens/web-parent-light.jpg" width="1600" height="1000" loading="lazy" alt=""></figure>
+      <figure class="phone combo-phone"><img src="assets/screens/06-parent-view-light.jpg" width="600" height="1298" loading="lazy" alt=""></figure>
     </div>
   </div>
 </section>
@@ -180,7 +197,7 @@
     <div class="head">
       <p class="eyebrow">Free and Plus</p>
       <h2>Free to use, with more when you want it</h2>
-      <p class="lead">Everything in Ascea works for free. Ascea Plus, coming with the launch, raises the monthly AI help and adds extras for families.</p>
+      <p class="lead">Everything in Ascea works for free. Ascea Plus, coming soon, raises the monthly AI help and adds extras for families.</p>
     </div>
     <div class="plans">
       <article class="plan">
@@ -190,7 +207,7 @@
           <li>Unlimited stories, hours and skills</li>
           <li>All scholarships, matching and checklists</li>
           <li>Planner, timetable and reminders</li>
-          <li>Smart tags, photo reads and essay drafts each month</li>
+          <li>Smart tags, photo reads, essay drafts and edits each month</li>
           <li>Parent view and linking</li>
         </ul>
       </article>
@@ -198,9 +215,9 @@
         <h3>Plus</h3>
         <p class="plan-sub">More AI help, and more for families</p>
         <ul class="ticks">
-          <li>Many more essay drafts, photo reads and smart tags</li>
+          <li>Many more essay drafts and edits, photo reads and smart tags</li>
           <li>Study plans as often as you need</li>
-          <li>The week ahead for parents, with a Sunday reminder</li>
+          <li>The week ahead for parents, with a Sunday email</li>
           <li>Family plans: a parent can cover up to three children</li>
           <li>A free trial to start, cancel any time</li>
         </ul>
@@ -218,7 +235,7 @@
     <div class="tiles">
       <div class="tile"><h3>Stored in Canada</h3><p>Accounts and backups live in Montreal. Sign-in uses one-time email codes, so there's no password to leak.</p></div>
       <div class="tile"><h3>No ads, no tracking</h3><p>No advertising, no analytics trackers, and no access to your location, contacts or school email.</p></div>
-      <div class="tile"><h3>Your voice stays yours</h3><p>Speech is turned into text on the phone wherever it's supported. Ascea never keeps audio.</p></div>
+      <div class="tile"><h3>Your voice stays yours</h3><p>Talk to type uses your phone's or browser's own speech recognition, and you can always type instead. Ascea never keeps audio.</p></div>
       <div class="tile"><h3>A private planner</h3><p>Timetable, homework and notes are yours. Parents see them only if you share, and never your notes.</p></div>
       <div class="tile"><h3>AI that drafts, not decides</h3><p>Suggestions and drafts are a starting point. You edit everything, and nothing is used to train AI models.</p></div>
       <div class="tile"><h3>Delete any time</h3><p>Students and parents can delete their account from inside the app, and everything goes with it.</p></div>
@@ -235,12 +252,12 @@
     </div>
     <div class="faq">
       <details><summary>Who is Ascea for?</summary><p>High-school students in Grades 9 to 12 anywhere in Canada, and their parents. Graduating students can use it for awards they apply to for their first year after high school.</p></details>
-      <details><summary>When can I get it?</summary><p>You can use it now in your browser at <a href="https://app.ascea.ca/">app.ascea.ca</a>. The iPhone app is being tested and is coming to the App Store. Leave your email below and we'll tell you when it's out.</p></details>
-      <details><summary>What about Android or a computer?</summary><p>Use the web app at <a href="https://app.ascea.ca/">app.ascea.ca</a> on any computer, or in any phone's browser. It's the same account, so everything stays in step with the iPhone app. It's great for parents who'd rather check in from a laptop. An Android app is planned after the iPhone launch.</p></details>
+      <details><summary>When can I get it?</summary><p>Right now. Open <a href="https://app.ascea.ca/">app.ascea.ca</a> in any browser, on a computer, a tablet or a phone, and sign in with your email. The iPhone app is in testing and coming to the App Store soon. Leave your email below and we'll tell you when it's out.</p></details>
+      <details><summary>Do I need to install anything?</summary><p>No. Ascea runs in your browser, so it works on Windows, Mac, Chromebooks and Android phones today. It's one account everywhere, so when the iPhone app arrives, everything you've added is already there. An Android app is planned after the iPhone launch.</p></details>
       <details><summary>How much does it cost?</summary><p>Ascea is free to use. Ascea Plus is an optional subscription for more AI help and family extras, with a free trial to start.</p></details>
       <details><summary>Where do the scholarships come from?</summary><p>From the official pages of governments, foundations, credit unions, associations, service clubs and companies. Ascea re-checks deadlines and amounts automatically, and a person reviews every new award before it's added.</p></details>
       <details><summary>Does the AI write the essays for students?</summary><p>No. It drafts a starting point using only the student's own stories, and the student edits it until it sounds like them. Students should always follow each scholarship's own rules.</p></details>
-      <details><summary>My child is 13 or younger. What happens?</summary><p>They can start right away on their phone, but nothing is backed up or sent to the AI until a parent links up and approves by email. You can withdraw approval at any time.</p></details>
+      <details><summary>My child is 13 or younger. What happens?</summary><p>They can start right away, but nothing is backed up or sent to the AI until a parent links up and approves by email. You can withdraw approval at any time.</p></details>
     </div>
   </div>
 </section>
@@ -248,9 +265,9 @@
 <section class="cta dark" id="updates">
   <div class="wrap center">
     <img class="cta-mark" src="assets/mark.svg" width="72" height="72" alt="">
-    <h2>Want to know <em>when it lands?</em></h2>
-    <p class="lead">Students, parents, teachers and guidance counsellors: send us a note and we'll tell you when Ascea is on the App Store. Until then, <a href="https://app.ascea.ca/">use it on the web</a>.</p>
-    <div class="ctas center"><a class="btn" href="mailto:hello@kgmstudio.ca?subject=Ascea%20launch%20updates">Email us for updates</a></div>
+    <h2>Start your story <em>today.</em></h2>
+    <p class="lead">Ascea is free to start and runs in any browser. Want to know when the iPhone app is on the App Store? Students, parents, teachers and guidance counsellors: send us a note.</p>
+    <div class="ctas center"><a class="btn" href="https://app.ascea.ca/">Open Ascea</a><a class="btn ghost" href="mailto:hello@kgmstudio.ca?subject=Ascea%20iPhone%20app%20updates">Tell me when it's on iPhone</a></div>
     <p class="fine">Or write to hello@kgmstudio.ca any time.</p>
   </div>
 </section>
