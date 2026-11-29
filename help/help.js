@@ -1,4 +1,4 @@
-// Ascea Help Center: phone/computer switch, audience filter, search, contents highlight, "Was this helpful?".
+// Ascea Help Center: phone/iPad/computer switch, audience filter, search, contents highlight, "Was this helpful?".
 (() => {
   const root = document.documentElement;
   root.classList.add('js');
@@ -7,14 +7,18 @@
     set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } },
   };
 
-  // Phone / Computer: remembered, otherwise guessed from the screen width.
+  // Phone / iPad / Computer: remembered, otherwise guessed (iPads report themselves as a Mac with a touch screen).
+  // An article without iPad steps shows its computer steps for iPad (the layouts are close).
   const switchBtns = document.querySelectorAll('.switch button');
+  const hasIpad = !!document.querySelector('.only-ipad');
   const setPlatform = (p) => {
-    root.dataset.platform = p;
-    switchBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.show === p)));
+    const shown = p === 'ipad' && !hasIpad ? 'computer' : p;
+    root.dataset.platform = shown;
+    switchBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.show === shown)));
   };
+  const isIpad = /iPad/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
   const saved = store.get('help-platform');
-  setPlatform(saved === 'phone' || saved === 'computer' ? saved : matchMedia('(max-width: 760px)').matches ? 'phone' : 'computer');
+  setPlatform(['phone', 'ipad', 'computer'].includes(saved) ? saved : isIpad ? 'ipad' : matchMedia('(max-width: 760px)').matches ? 'phone' : 'computer');
   switchBtns.forEach((b) => b.addEventListener('click', () => { setPlatform(b.dataset.show); store.set('help-platform', b.dataset.show); }));
 
   // Students / parents filter on the home page.

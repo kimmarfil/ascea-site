@@ -88,11 +88,12 @@
         : '';
       show(
         who +
-        '<p><b>' + name + '</b> is 13 or younger, so Ascea needs a parent or guardian to approve before their stories are backed up or sent to the AI.</p>' +
-        '<ul><li>Stories, saved scholarships and applications are backed up in Canada (Montreal).</li>' +
-        '<li>Story text is sent to Anthropic\'s Claude AI (United States) only to suggest tags and draft essays. It isn\'t used to train AI.</li>' +
-        '<li>You see a read-only summary in your Ascea app, and you can withdraw approval at any time.</li></ul>' +
-        '<p style="margin-top:14px">By approving, you confirm you are ' + name + '\'s parent or legal guardian.</p>' +
+        '<p><b>' + name + '</b> is 13 or younger, so Ascea needs a parent or guardian to approve before their stories and planner are backed up or anything is sent to the AI.</p>' +
+        '<ul><li>Their stories, planner, saved scholarships and applications are backed up to our database in Montreal, Canada.</li>' +
+        '<li>When they use smart features (suggestions for a story, reading a photo, essay drafts and edits, study plans, questions to the helper), only what each request needs is sent to Anthropic\'s Claude AI in the United States. It isn\'t used to train AI. ' + name + ' is also asked before smart features turn on.</li>' +
+        '<li>Linked parents can send them short notes, and they may get notifications on their phone.</li>' +
+        '<li>You see a read-only summary in your Ascea app, and you can withdraw approval at any time from the link in our emails.</li></ul>' +
+        '<p style="margin-top:14px">By approving, you confirm you are ' + name + '\'s parent or legal guardian, and you agree to the <a href="/terms/">Terms of Use</a> for them. Our <a href="/privacy/">Privacy Policy</a> explains how we handle their information.</p>' +
         '<p style="margin-top:18px"><button class="go" id="yes">I\'m ' + name + '\'s parent: approve</button></p>'
       );
       document.getElementById('yes').onclick = function () {
