@@ -20,7 +20,7 @@
 <link rel="preload" href="/assets/fonts/outfit-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<link rel="stylesheet" href="styles.css?v=10">
+<link rel="stylesheet" href="styles.css?v=13">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Ascea","browserRequirements":"Any modern web browser","operatingSystem":"Any (web browser). iPhone and iPad app coming soon.","applicationCategory":"EducationApplication","installUrl":"https://app.ascea.ca/","description":"Log what you do, plan your school week, match real Canadian scholarships and draft applications in your own words.","url":"https://ascea.ca/","sameAs":["https://www.instagram.com/ascea.app/","https://www.facebook.com/asceaapp","https://www.linkedin.com/company/asceaapp/"],"offers":{"@type":"Offer","price":"0","priceCurrency":"CAD"},"publisher":{"@type":"Organization","name":"KGM Studio","url":"https://kgmstudio.ca/"}}
 </script>
@@ -335,13 +335,37 @@
   </div>
 </section>
 
-<section class="cta dark" id="updates">
+<section class="tint news-band" id="updates">
+  <div class="wrap split">
+    <div class="copy">
+      <p class="eyebrow">Ascea news</p>
+      <h2>Stay in the <em>loop.</em></h2>
+      <p class="lead">New features, what's coming next, and tips for scholarship season. A few emails a year, for students, parents, teachers and guidance counsellors.</p>
+    </div>
+    <form class="news" id="news" novalidate>
+      <label class="news-label" for="news-email">Email</label>
+      <input id="news-email" type="email" autocomplete="email" placeholder="you@example.com" required>
+      <label class="news-label" for="news-role">I'm a</label>
+      <select id="news-role">
+        <option value="student">Student</option>
+        <option value="parent">Parent</option>
+        <option value="educator">Teacher or guidance counsellor</option>
+        <option value="other">Other</option>
+      </select>
+      <label class="news-check"><input id="news-ok" type="checkbox"> <span>I'm 14 or older, and I'd like Ascea news by email. I can unsubscribe at any time. See our <a href="/privacy/">Privacy Policy</a>.</span></label>
+      <button class="btn" type="submit">Subscribe</button>
+      <p class="news-msg" id="news-msg" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<section class="cta dark" id="start">
   <div class="wrap center">
     <img class="cta-mark" src="assets/mark.svg" width="72" height="72" alt="">
     <h2>Start your story <em>today.</em></h2>
-    <p class="lead">Ascea is free to start and runs in any browser. Want to know when the iPhone and iPad app is on the App Store? Students, parents, teachers and guidance counsellors: send us a note.</p>
-    <div class="ctas center"><a class="btn" href="https://app.ascea.ca/">Open Ascea</a><a class="btn ghost" href="mailto:hello@ascea.ca?subject=Ascea%20iPhone%20and%20iPad%20app%20updates">Tell me when it's on iPhone and iPad</a></div>
-    <p class="fine">Or write to hello@ascea.ca any time.</p>
+    <p class="lead">Ascea is free to start and runs in any browser. The iPhone and iPad app is coming soon.</p>
+    <div class="ctas center"><a class="btn" href="https://app.ascea.ca/">Open Ascea</a></div>
+    <p class="fine">Questions? Write to hello@ascea.ca any time.</p>
   </div>
 </section>
 
@@ -389,5 +413,32 @@
   </div>
 </footer>
 <script src="main.js?v=1" defer></script>
+<script>
+  // Ascea news sign-up: sends a confirmation email (double opt-in); see supabase/functions/newsletter.
+  (function () {
+    var form = document.getElementById('news');
+    if (!form) return;
+    var FN = 'https://hqeqjjkrgjxywkivdsjw.supabase.co/functions/v1/newsletter';
+    var KEY = 'sb_publishable_VtbGrXD8eGUiy6iDlAEWnA_9Ob72zd3'; // public key, safe to publish
+    var msg = document.getElementById('news-msg');
+    function say(t, bad) { msg.textContent = t; msg.className = 'news-msg' + (bad ? ' bad' : ''); }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var email = document.getElementById('news-email').value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return say('Please enter a valid email address.', true);
+      if (!document.getElementById('news-ok').checked) return say('Please tick the box to say you’re 14 or older and want our emails.', true);
+      var btn = form.querySelector('button'); btn.disabled = true; say('Sending…');
+      fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY },
+        body: JSON.stringify({ action: 'subscribe', email: email, role: document.getElementById('news-role').value, age14: true }) })
+        .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+        .then(function (res) {
+          btn.disabled = false;
+          if (!res.ok) return say((res.d && res.d.error) || 'Something went wrong. Please try again.', true);
+          form.reset(); say('Almost done: check your email and tap the link to confirm.');
+        })
+        .catch(function () { btn.disabled = false; say('Couldn’t reach us. Check your connection and try again.', true); });
+    });
+  })();
+</script>
 </body>
 </html>

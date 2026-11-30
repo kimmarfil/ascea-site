@@ -402,3 +402,25 @@ kbd { display: inline-block; min-width: 1.6em; padding: 1px 6px; border-radius: 
   .ace-hello { width: 42%; }
   .ace-bubble { font-size: 14px; }
 }
+
+/* Ascea news sign-up: its own band before the closing call to action (2026-11-30) */
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.news-band .split { align-items: center; }
+.news-band h2 { font-size: clamp(36px, 5vw, 56px); margin: 14px 0 16px; }
+.news { display: grid; gap: 10px; padding: 28px; border-radius: var(--radius); background: #fff; box-shadow: 0 0 0 1px rgba(11, 42, 44, .08), 0 24px 50px -28px rgba(11, 42, 44, .35); }
+.news-label { font: 600 14px/1.2 var(--body); color: var(--ink); }
+.news input[type=email], .news select { width: 100%; min-height: 52px; border-radius: 14px; border: 0; padding: 0 16px; font: 500 16px/1 var(--body); color: var(--ink); background: var(--mint-white); box-shadow: inset 0 0 0 1.5px rgba(11, 42, 44, .16); margin-bottom: 8px; }
+.news input[type=email]::placeholder { color: #7C9693; }
+.news select { padding-right: 46px; appearance: none; -webkit-appearance: none; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%232E4A4B' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 18px center; background-size: 14px; }
+.news input[type=email]:focus-visible, .news select:focus-visible { outline: 3px solid var(--teal); outline-offset: 2px; }
+.news-check { display: flex; gap: 10px; align-items: flex-start; margin: 4px 0 8px; font-size: 14px; line-height: 1.45; color: var(--ink-2); cursor: pointer; }
+.news-check input { width: 18px; height: 18px; margin-top: 1px; accent-color: var(--teal); flex: none; }
+.news-check a { color: var(--teal); }
+.news .btn { width: 100%; border: 0; cursor: pointer; }
+.news-msg { min-height: 20px; margin: 4px 0 0; font-size: 15px; color: var(--teal); }
+.news-msg.bad { color: #B3261E; }
+@media (max-width: 640px) {
+  .news { padding: 22px; }
+}

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Ascea news · Ascea</title>
+<meta name="theme-color" content="#070F1A">
+<link rel="icon" type="image/svg+xml" href="/assets/mark.svg">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/outfit-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/styles.css?v=13">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top solid">
+  <div class="wrap top-in">
+    <a class="brand" href="/" aria-label="Ascea home"><img src="/assets/mark.svg" width="34" height="34" alt=""><span>Ascea</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+      <a href="/support/">Support</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">Ascea news</p>
+    <h1 id="title">Ascea news by email</h1>
+  </div>
+</section>
+
+<section class="doc">
+  <div class="wrap">
+    <div class="card-box" id="box" aria-live="polite"><p>Loading…</p></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-legal">
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+      <span>© 2026 <a href="https://kgmstudio.ca/">KGM Studio</a> · Toronto, Canada</span>
+    </div>
+  </div>
+</footer>
+<script src="/main.js?v=1" defer></script>
+<script>
+  // Opened from a confirmation email (?c=) or an unsubscribe link (?u=). Nothing changes until the button is
+  // pressed, so email link scanners that open the link can't subscribe or unsubscribe anyone.
+  var FN = 'https://hqeqjjkrgjxywkivdsjw.supabase.co/functions/v1/newsletter';
+  var KEY = 'sb_publishable_VtbGrXD8eGUiy6iDlAEWnA_9Ob72zd3'; // public key, safe to publish
+  var q = new URLSearchParams(location.search);
+  var c = q.get('c'), u = q.get('u');
+  var box = document.getElementById('box'), title = document.getElementById('title');
+
+  function call(body) {
+    return fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); });
+  }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]; }); }
+  function show(html) { box.innerHTML = html; }
+  function fail(d) { show('<p>' + esc((d && d.error) || 'Something went wrong. Please try again.') + '</p>'); }
+
+  if (c) {
+    title.textContent = 'Confirm your subscription';
+    show('<p>Get Ascea news by email: new features, what’s coming, and tips for scholarship season. A few emails a year, and every one has a link to unsubscribe.</p>' +
+      '<p style="margin-top:18px"><button class="go" id="yes">Yes, subscribe me</button></p>');
+    document.getElementById('yes').onclick = function () {
+      this.disabled = true;
+      call({ action: 'confirm', token: c }).then(function (res) {
+        if (!res.ok) return fail(res.d);
+        title.textContent = 'You’re subscribed';
+        show('<p>Thanks! You’ll get Ascea news by email. You can unsubscribe from any of our emails.</p><p style="margin-top:14px"><a href="https://app.ascea.ca/">Open Ascea</a></p>');
+      }, function () { fail(); });
+    };
+  } else if (u) {
+    title.textContent = 'Unsubscribe from Ascea news';
+    show('<p>Stop getting Ascea news by email? This doesn’t affect your Ascea account or emails about it, like sign-in codes.</p>' +
+      '<p style="margin-top:18px"><button class="go" id="yes">Unsubscribe</button></p>');
+    document.getElementById('yes').onclick = function () {
+      this.disabled = true;
+      call({ action: 'unsubscribe', u: u }).then(function (res) {
+        if (!res.ok) return fail(res.d);
+        title.textContent = 'You’re unsubscribed';
+        show('<p>You won’t get Ascea news any more. Changed your mind? Sign up again on <a href="/#updates">ascea.ca</a>.</p>');
+      }, function () { fail(); });
+    };
+  } else {
+    show('<p>Sign up for Ascea news on <a href="/#updates">ascea.ca</a>.</p>');
+  }
+</script>
+</body>
+</html>
