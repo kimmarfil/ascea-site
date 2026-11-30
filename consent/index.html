@@ -31,6 +31,7 @@
   <div class="wrap">
     <p class="eyebrow">Ascea for parents</p>
     <h1 id="title">Parent approval</h1>
+    <p class="lang-switch" style="margin-top:10px;font-size:15px"><a id="lang" href="/consent/fr/" lang="fr">Français</a></p>
   </div>
 </section>
 
@@ -92,6 +93,7 @@
   var q = new URLSearchParams(location.search);
   var token = q.get('t'), revokeToken = q.get('r');
   var box = document.getElementById('box'), title = document.getElementById('title');
+  document.getElementById('lang').href = '/consent/fr/' + location.search; // the same page in French, same link
 
   function call(body) {
     return fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY }, body: JSON.stringify(body) })
