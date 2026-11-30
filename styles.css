@@ -166,6 +166,9 @@ section[tabindex="-1"]:focus { outline: none; }
 .foot nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 .foot nav a { text-decoration: none; color: var(--text-dark); }
 .foot nav a:hover { color: var(--glow); }
+.foot .social { display: flex; gap: 6px; }
+.foot .social a { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 999px; color: var(--text-dark); }
+.foot .social a:hover { color: var(--glow); background: rgba(143, 179, 174, .10); }
 .foot p { margin-left: auto; }
 .foot p a { color: var(--text-dark); }
 
@@ -342,7 +345,7 @@ kbd { display: inline-block; min-width: 1.6em; padding: 1px 6px; border-radius: 
   .hero-split { grid-template-columns: 1fr; }
   .hero-split .hero-copy { justify-items: center; text-align: center; }
   .hero-split .ctas { justify-content: center; }
-  .collage { max-width: 460px; }
+  .collage { max-width: 460px; order: -1; }
 }
 @media (max-width: 640px) {
   .collage { max-width: 380px; }
