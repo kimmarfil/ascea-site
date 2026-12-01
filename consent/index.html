@@ -131,7 +131,7 @@
         this.disabled = true;
         call({ action: 'confirm', token: token }).then(function (r) {
           if (!r.ok) return fail(r.d);
-          show('<p><b>Thank you.</b> Ascea is approved for ' + name + '. Their stories now back up, and smart suggestions are on. We sent you a confirmation email with a link to withdraw at any time.</p>');
+          show('<p><b>Thank you.</b> Ascea is approved for ' + name + '. Their stories now back up, and smart suggestions can be turned on (we ask them first). We sent you a confirmation email with a link to withdraw at any time.</p>');
         }, function () { fail(); });
       };
     }, function () { fail(); });
@@ -142,7 +142,7 @@
       var name = esc(res.d.student);
       if (res.d.done) return show('<p>Approval for <b>' + name + '</b> is already withdrawn.</p>');
       show(
-        '<p>If you withdraw, <b>' + name + '</b>\'s stories stay only on their phone, and smart suggestions stop, until a parent approves again.</p>' +
+        '<p>If you withdraw, <b>' + name + '</b>\'s stories stay only on their device, and smart suggestions stop, until a parent approves again.</p>' +
         '<p style="margin-top:12px">To also delete what is already backed up, ' + name + ' can delete their account in the app (Account, Danger zone), or email us.</p>' +
         '<p style="margin-top:18px"><button class="go danger" id="no">Withdraw approval</button></p>'
       );
@@ -150,7 +150,7 @@
         this.disabled = true;
         call({ action: 'revoke', revoke: revokeToken }).then(function (r) {
           if (!r.ok) return fail(r.d);
-          show('<p>Approval withdrawn. ' + name + '\'s stories now stay only on their phone.</p>');
+          show('<p>Approval withdrawn. ' + name + '\'s stories now stay only on their device.</p>');
         }, function () { fail(); });
       };
     }, function () { fail(); });

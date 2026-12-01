@@ -138,7 +138,7 @@
         this.disabled = true;
         call({ action: 'confirm', token: token }).then(function (r) {
           if (!r.ok) return fail(r.d);
-          show('<p><b>Merci.</b> Ascea est approuvé pour ' + name + '. Ses récits sont maintenant sauvegardés, et les suggestions intelligentes sont activées. Nous vous avons envoyé un courriel de confirmation avec un lien pour retirer votre approbation en tout temps.</p>');
+          show('<p><b>Merci.</b> Ascea est approuvé pour ' + name + '. Ses récits sont maintenant sauvegardés, et les suggestions intelligentes peuvent être activées (nous lui demandons d’abord). Nous vous avons envoyé un courriel de confirmation avec un lien pour retirer votre approbation en tout temps.</p>');
         }, function () { fail(); });
       };
     }, function () { fail(); });
@@ -149,7 +149,7 @@
       var name = esc(res.d.student);
       if (res.d.done) return show('<p>L’approbation pour <b>' + name + '</b> est déjà retirée.</p>');
       show(
-        '<p>Si vous retirez votre approbation, les récits de <b>' + name + '</b> restent seulement sur son téléphone, et les suggestions intelligentes s’arrêtent, jusqu’à ce qu’un parent approuve de nouveau.</p>' +
+        '<p>Si vous retirez votre approbation, les récits de <b>' + name + '</b> restent seulement sur son appareil, et les suggestions intelligentes s’arrêtent, jusqu’à ce qu’un parent approuve de nouveau.</p>' +
         '<p style="margin-top:12px">Pour supprimer aussi ce qui est déjà sauvegardé, ' + name + ' peut supprimer son compte dans l’application (« Account », puis « Danger zone »), ou vous pouvez nous écrire.</p>' +
         '<p style="margin-top:18px"><button class="go danger" id="no">Retirer l’approbation</button></p>'
       );
@@ -157,7 +157,7 @@
         this.disabled = true;
         call({ action: 'revoke', revoke: revokeToken }).then(function (r) {
           if (!r.ok) return fail(r.d);
-          show('<p>Approbation retirée. Les récits de ' + name + ' restent maintenant seulement sur son téléphone.</p>');
+          show('<p>Approbation retirée. Les récits de ' + name + ' restent maintenant seulement sur son appareil.</p>');
         }, function () { fail(); });
       };
     }, function () { fail(); });
