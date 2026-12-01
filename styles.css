@@ -336,7 +336,7 @@ kbd { display: inline-block; min-width: 1.6em; padding: 1px 6px; border-radius: 
 .fcard .ic svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .dark .fcard .ic.mint { background: #DDF7EE; color: var(--teal); }
 .dark .fcard .ic.sun { background: #FFF1C7; color: #8A6500; }
-.f-story { left: -2%; top: 0; width: 60%; display: flex; gap: 12px; align-items: flex-start; }
+.f-story { left: -4%; top: -7%; width: 56%; display: flex; gap: 12px; align-items: flex-start; }
 .f-story .tags { display: flex; gap: 6px; margin-top: 6px; }
 .f-story .tags i { font-style: normal; font-size: 11.5px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: #DDF7EE; color: var(--teal); }
 .f-story .tags i.t2 { background: #E8E3FF; color: #4B3BA8; }
@@ -358,7 +358,17 @@ kbd { display: inline-block; min-width: 1.6em; padding: 1px 6px; border-radius: 
   .f-hours { animation-delay: -4s; }
   .f-due { animation-delay: -5.5s; }
 }
-@keyframes hero-float { 50% { transform: translateY(-8px); } }
+/* The float glides each card out of the blob along its tilt (and a little toward the viewer), then back in. */
+@keyframes hero-float {
+  0%, 100% { transform: perspective(700px) rotateY(var(--ry)) rotateX(var(--rx)) translate3d(0, 0, 0); }
+  50% { transform: perspective(700px) rotateY(var(--ry)) rotateX(var(--rx)) translate3d(calc(var(--dir) * var(--glide)), -3px, var(--lift)); }
+}
+/* Cards tilt in 3D as if coming out of the girl's blob: left cards turn toward the right, right cards toward the left,
+   each pivoting on the edge nearest her. The float animation keeps the same tilt. */
+.fcard { --ry: 0deg; --rx: 0deg; --dir: 0; --glide: 18px; --lift: 26px; transform: perspective(700px) rotateY(var(--ry)) rotateX(var(--rx)); }
+.f-story, .f-hours { --ry: 30deg; --rx: 4deg; --dir: -1; transform-origin: right center; }
+.f-match, .f-due { --ry: -30deg; --rx: 4deg; --dir: 1; transform-origin: left center; }
+@media (max-width: 1280px) and (min-width: 641px) { .f-match { right: 0; } }
 @media (max-width: 980px) {
   .hero-split { grid-template-columns: 1fr; }
   .hero-split .hero-copy { justify-items: center; text-align: center; }
@@ -367,14 +377,19 @@ kbd { display: inline-block; min-width: 1.6em; padding: 1px 6px; border-radius: 
 }
 @media (max-width: 640px) {
   .collage { max-width: 380px; }
-  .fcard { padding: 10px 12px; border-radius: 14px; }
-  .fcard b { font-size: 13px; }
-  .f-story { width: 68%; }
+  /* Phones: smaller cards that stay inside the screen, with a shorter glide. */
+  .fcard { --glide: 6px; --lift: 12px; padding: 8px 10px; border-radius: 12px; gap: 2px; }
+  .fcard small { font-size: 10.5px; }
+  .fcard b { font-size: 12px; }
   .f-story .ic, .f-hours, .f-due { display: none; }
-  .f-match { width: 44%; top: auto; bottom: 3%; right: -2%; }
+  .f-story b { font-size: 11px; }
+  .f-story .tags { margin-top: 4px; gap: 4px; }
+  .f-story .tags i { font-size: 9px; padding: 2px 6px; }
+  .f-story { --ry: 16deg; left: 4%; top: -10%; width: 54%; }
+  .f-match { --ry: -16deg; width: 40%; top: auto; bottom: 4%; right: 4%; }
   .f-match .row { flex-wrap: wrap; gap: 4px; }
-  .f-match em { font-size: 15px; }
-  .f-match .pill { font-size: 10.5px; padding: 3px 8px; }
+  .f-match em { font-size: 13px; }
+  .f-match .pill { font-size: 10px; padding: 3px 7px; }
 }
 .collage .dot-sun, .collage .dot-violet { z-index: 0; }
 .collage .art { z-index: 1; }
