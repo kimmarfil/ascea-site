@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.2" baseProfile="tiny-ps" viewBox="0 0 400 400">
+<title>Ascea</title>
+<defs>
+<radialGradient id="bg" gradientUnits="userSpaceOnUse" cx="300" cy="60" r="380"><stop offset="0" stop-color="#14403F"/><stop offset="1" stop-color="#070F1A"/></radialGradient>
+<linearGradient id="tA" gradientUnits="userSpaceOnUse" x1="124" y1="340" x2="177.2" y2="112"><stop offset="0" stop-color="#2FD6A3"/><stop offset="1" stop-color="#8CF5D6"/></linearGradient>
+<linearGradient id="tB" gradientUnits="userSpaceOnUse" x1="200" y1="112" x2="200" y2="340"><stop offset="0" stop-color="#06433F"/><stop offset="0.45" stop-color="#16A394"/><stop offset="1" stop-color="#5ED8F0"/></linearGradient>
+</defs>
+<rect width="400" height="400" fill="url(#bg)"/>
+<g transform="translate(200 203) scale(0.92) translate(-200 -199)">
+<path fill="url(#tB)" d="M164.9 123.7 L235.1 100.3 L308.98 322 L231 322 Z"/>
+<path fill="url(#tA)" d="M91 322 L164.9 100.3 C171.36 80.92 192.32 70.44 211.7 76.9 C231.08 83.36 241.56 104.32 235.1 123.7 L169 322 Z"/>
+</g>
+</svg>
