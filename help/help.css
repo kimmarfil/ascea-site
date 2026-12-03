@@ -106,7 +106,7 @@
 .help-shot a { display: block; }
 .help-shot img { border-radius: 16px; box-shadow: 0 10px 34px rgba(7, 15, 26, .16), 0 0 0 1px rgba(7, 15, 26, .06); }
 .help-shot.phone { width: fit-content; max-width: 100%; padding: 0; background: none; border-radius: 0; box-shadow: none; }
-.help-shot.phone img { width: min(300px, 100%); border-radius: 28px; border: 7px solid var(--night); }
+.help-shot.phone img { width: min(300px, 100%); border-radius: 44px; border: 7px solid var(--night); }
 .help-shot.computer img { width: 100%; }
 .help-shot.ipad { width: fit-content; max-width: 100%; }
 .help-shot.ipad img { width: min(460px, 100%); border-radius: 26px; border: 9px solid var(--night); }
