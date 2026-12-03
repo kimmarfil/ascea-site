@@ -198,7 +198,7 @@ section[tabindex="-1"]:focus { outline: none; }
 .light .browser .bar, .tint .browser .bar { background: #EEF4F2; }
 .light .browser .bar i, .tint .browser .bar i { background: rgba(11, 42, 44, .16); }
 .light .browser .bar span, .tint .browser .bar span { background: #fff; color: var(--muted-light); }
-.stage { position: relative; max-width: 1080px; margin: clamp(44px, 6vw, 72px) auto 0; padding: 0 7% 0 11%; }
+.stage { position: relative; container-type: inline-size; max-width: 1080px; margin: clamp(44px, 6vw, 72px) auto 0; padding: 0 7% 0 11%; }
 .stage-tablet { position: absolute; left: 0; bottom: -10%; width: 26%; margin: 0; z-index: 2; }
 .stage-tablet img { display: block; width: 100%; height: auto; border-radius: 18px; border: 9px solid #10232B; box-shadow: 0 0 0 1px rgba(143, 179, 174, .22), 0 30px 60px -20px rgba(0, 0, 0, .65); }
 .stage-phone { z-index: 3; }
@@ -206,12 +206,12 @@ section[tabindex="-1"]:focus { outline: none; }
 .devices .dev-icons { display: flex; gap: 14px; color: var(--glow); }
 .devices svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .devices + .facts { margin-top: clamp(32px, 5vw, 48px); }
-.stage-phone { position: absolute; right: 0; bottom: -7%; width: 20%; padding: 6px; border-radius: 30px; }
-.stage-phone img { border-radius: 24px; }
-.combo { position: relative; padding: 0 0 9% 0; }
+.stage-phone { position: absolute; right: 0; bottom: -7%; width: 20%; padding: .7cqw; border-radius: 3.4cqw; }
+.stage-phone img { border-radius: 2.8cqw; }
+.combo { position: relative; padding: 0 0 9% 0; container-type: inline-size; }
 .combo .browser { width: 92%; margin-left: auto; }
-.combo-phone { position: absolute; left: 0; bottom: 0; width: 27%; padding: 5px; border-radius: 26px; }
-.combo-phone img { border-radius: 21px; }
+.combo-phone { position: absolute; left: 0; bottom: 0; width: 27%; padding: .8cqw; border-radius: 4cqw; }
+.combo-phone img { border-radius: 3.3cqw; }
 .flip .combo .browser { margin-left: 0; margin-right: auto; }
 .flip .combo-phone { left: auto; right: 0; }
 .split.wide-media { grid-template-columns: .82fr 1.18fr; }
@@ -251,11 +251,15 @@ kbd { display: inline-block; min-width: 1.6em; padding: 1px 6px; border-radius: 
   .ctas { width: 100%; flex-direction: column; }
   .ctas .btn { width: 100%; }
   .pair, .hero-phones { max-width: 340px; }
+  .pair .phone, .hero-phones .phone { padding: 6px; border-radius: 30px; }
+  .pair .phone img, .hero-phones .phone img { border-radius: 24px; }
   .stage { padding: 0 12% 0 14%; }
-  .stage-phone { width: 30%; bottom: -10%; }
+  .stage-phone { width: 30%; bottom: -10%; padding: 1.3cqw; border-radius: 5.7cqw; }
+  .stage-phone img { border-radius: 4.6cqw; }
   .stage-tablet { width: 34%; bottom: -12%; }
   .stage-tablet img { border-width: 5px; border-radius: 10px; }
-  .combo-phone { width: 32%; }
+  .combo-phone { width: 32%; padding: 1cqw; border-radius: 4.8cqw; }
+  .combo-phone img { border-radius: 3.9cqw; }
   .browser .bar { height: 26px; }
   .browser .bar span { display: none; }
   .steps { grid-template-columns: 1fr; gap: 56px; }

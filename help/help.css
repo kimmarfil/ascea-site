@@ -154,5 +154,6 @@
   .cats { grid-template-columns: 1fr; }
   .hstep { padding-left: 0; padding-top: 70px; }
   .hstep::before { top: 22px; }
-  .switch { top: 76px; }
+  .switch { top: 76px; display: flex; flex-wrap: nowrap; gap: 4px; padding: 4px; border-radius: 16px; }
+  .switch button { flex: 1 1 0; justify-content: center; gap: 6px; padding: 0 8px; min-height: 40px; border-radius: 12px; font-size: 14px; }
 }
