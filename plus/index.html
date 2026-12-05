@@ -28,6 +28,8 @@
   .price-line { font: 600 18px/1.4 var(--display); color: var(--cloud); }
   .price-line span { color: var(--glow); }
   .pcards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+  .pcards.c3 { grid-template-columns: repeat(3, 1fr); gap: 40px 32px; }
+  .pcards.c2 { grid-template-columns: repeat(2, 1fr); max-width: 760px; margin-inline: auto; }
   .pcard { display: grid; gap: 10px; align-content: start; }
   .pcard .art { margin-bottom: 6px; }
   .pcard h3 { font-size: 23px; }
@@ -58,8 +60,8 @@
   .price p { color: var(--text-dark); font-size: 15px; }
   .fine-c { text-align: center; margin-top: 28px; font-size: 14px; color: var(--muted-dark); max-width: 760px; margin-inline: auto; }
   .note { text-align: center; margin-top: 36px; color: var(--muted-light); font-size: 15px; }
-  @media (max-width: 1000px) { .pcards { grid-template-columns: repeat(2, 1fr); gap: 32px 24px; } .prices { grid-template-columns: 1fr; max-width: 460px; } }
-  @media (max-width: 560px) { .pcards { grid-template-columns: 1fr; max-width: 380px; margin-inline: auto; } .compare { min-width: 0; } .compare th, .compare td { padding: 12px 12px; font-size: 14px; } .compare td { white-space: normal; } .compare thead th { font-size: 16px; } }
+  @media (max-width: 1000px) { .pcards, .pcards.c3, .pcards.c2 { grid-template-columns: repeat(2, 1fr); gap: 32px 24px; } .prices { grid-template-columns: 1fr; max-width: 460px; } }
+  @media (max-width: 560px) { .pcards, .pcards.c3, .pcards.c2 { grid-template-columns: 1fr; max-width: 380px; margin-inline: auto; } .compare { min-width: 0; } .compare th, .compare td { padding: 12px 12px; font-size: 14px; } .compare td { white-space: normal; } .compare thead th { font-size: 16px; } }
 </style>
 </head>
 <body>
@@ -70,6 +72,7 @@
     <a class="brand" href="/" aria-label="Ascea home"><img src="/assets/mark.svg" width="34" height="34" alt=""><span>Ascea</span></a>
     <nav class="nav" aria-label="Main">
       <a href="/#how">How it works</a>
+      <a href="/scholarships/">Scholarships</a>
       <a href="/#planner">Planner</a>
       <a href="/#parents">Parents</a>
       <a href="/plus/" aria-current="page">Plus</a>
@@ -114,7 +117,7 @@
       <h2>Everything in Free, <em>and more.</em></h2>
       <p class="lead">Free covers the essentials. Plus is for busy application seasons, big tests, and families who want to stay in the loop.</p>
     </div>
-    <div class="pcards">
+    <div class="pcards c3">
 <article class="pcard">
   <svg class="art" viewBox="0 0 400 560" aria-hidden="true" focusable="false">
   <defs>
@@ -128,7 +131,7 @@
   <g clip-path="url(#t-c0)"><image href="/assets/photos/plus-essay-cut.webp" x="0" y="12" width="400" height="536" preserveAspectRatio="xMidYMid slice"/></g>
 </svg>
   <h3>Write more applications</h3>
-  <p>15 first drafts and 40 edits a month, built only from your own stories. Free accounts get 2 drafts and 6 edits.</p>
+  <p>15 first drafts and 30 edits a month, built only from your own stories. Free accounts get 2 drafts and 6 edits.</p>
 </article>
 <article class="pcard">
   <svg class="art" viewBox="0 0 400 560" aria-hidden="true" focusable="false">
@@ -163,20 +166,50 @@
 <article class="pcard">
   <svg class="art" viewBox="0 0 400 560" aria-hidden="true" focusable="false">
   <defs>
-    <linearGradient id="g-c3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A9EAF7"/><stop offset="1" stop-color="#5ED8F0"/></linearGradient>
-    <clipPath id="b-c3"><path transform="translate(400 0) scale(-1 1) translate(8 150) scale(0.96 0.92)" d="M196 8c62-4 124 22 160 74 34 50 40 116 30 178-10 64-30 126-80 160-48 32-118 26-178 14C70 422 22 392 8 336-6 280 12 218 22 160 32 100 44 40 96 18c30-12 62-8 100-10z"/></clipPath>
-    <clipPath id="t-c3"><rect x="14" y="0" width="372" height="222"/></clipPath>
+    <linearGradient id="g-c3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC2B4"/><stop offset="1" stop-color="#FF8A73"/></linearGradient>
+    <clipPath id="b-c3"><path transform="translate(8 150) scale(0.96 0.92)" d="M196 8c62-4 124 22 160 74 34 50 40 116 30 178-10 64-30 126-80 160-48 32-118 26-178 14C70 422 22 392 8 336-6 280 12 218 22 160 32 100 44 40 96 18c30-12 62-8 100-10z"/></clipPath>
+    <clipPath id="t-c3"><rect x="14" y="0" width="372" height="176"/></clipPath>
   </defs>
-  <path transform="translate(400 0) scale(-1 1) translate(22 136) scale(0.94 0.92) rotate(-4 200 220)" d="M196 8c62-4 124 22 160 74 34 50 40 116 30 178-10 64-30 126-80 160-48 32-118 26-178 14C70 422 22 392 8 336-6 280 12 218 22 160 32 100 44 40 96 18c30-12 62-8 100-10z" fill="url(#g-c3)" opacity=".55"/>
-  <path transform="translate(400 0) scale(-1 1) translate(8 150) scale(0.96 0.92)" d="M196 8c62-4 124 22 160 74 34 50 40 116 30 178-10 64-30 126-80 160-48 32-118 26-178 14C70 422 22 392 8 336-6 280 12 218 22 160 32 100 44 40 96 18c30-12 62-8 100-10z" fill="url(#g-c3)"/>
-  <image href="/assets/photos/plus-siblings.webp" x="0" y="12" width="400" height="536" clip-path="url(#b-c3)" preserveAspectRatio="xMidYMid slice"/>
-  <g clip-path="url(#t-c3)"><image href="/assets/photos/plus-siblings-cut.webp" x="0" y="12" width="400" height="536" preserveAspectRatio="xMidYMid slice"/></g>
+  <path transform="translate(22 136) scale(0.94 0.92) rotate(-4 200 220)" d="M196 8c62-4 124 22 160 74 34 50 40 116 30 178-10 64-30 126-80 160-48 32-118 26-178 14C70 422 22 392 8 336-6 280 12 218 22 160 32 100 44 40 96 18c30-12 62-8 100-10z" fill="url(#g-c3)" opacity=".55"/>
+  <path transform="translate(8 150) scale(0.96 0.92)" d="M196 8c62-4 124 22 160 74 34 50 40 116 30 178-10 64-30 126-80 160-48 32-118 26-178 14C70 422 22 392 8 336-6 280 12 218 22 160 32 100 44 40 96 18c30-12 62-8 100-10z" fill="url(#g-c3)"/>
+  <image href="/assets/photos/plus-next-review.webp" x="0" y="12" width="400" height="536" clip-path="url(#b-c3)" preserveAspectRatio="xMidYMid slice"/>
+  <g clip-path="url(#t-c3)"><image href="/assets/photos/plus-next-review-cut.webp" x="0" y="12" width="400" height="536" preserveAspectRatio="xMidYMid slice"/></g>
+</svg>
+  <h3>Feedback on every draft</h3>
+  <p>Review my draft checks your essay against what the award looks for, with the sentences that work and questions to make it stronger. 20 reviews a month; free accounts get 1.</p>
+</article>
+<article class="pcard">
+  <svg class="art" viewBox="0 0 400 560" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="g-c4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8CF5D6"/><stop offset="1" stop-color="#2FD6A3"/></linearGradient>
+    <clipPath id="b-c4"><path transform="translate(400 0) scale(-1 1) translate(8 150) scale(0.96 0.92)" d="M196 8c62-4 124 22 160 74 34 50 40 116 30 178-10 64-30 126-80 160-48 32-118 26-178 14C70 422 22 392 8 336-6 280 12 218 22 160 32 100 44 40 96 18c30-12 62-8 100-10z"/></clipPath>
+    <clipPath id="t-c4"><rect x="14" y="0" width="372" height="262"/></clipPath>
+  </defs>
+  <path transform="translate(400 0) scale(-1 1) translate(22 136) scale(0.94 0.92) rotate(-4 200 220)" d="M196 8c62-4 124 22 160 74 34 50 40 116 30 178-10 64-30 126-80 160-48 32-118 26-178 14C70 422 22 392 8 336-6 280 12 218 22 160 32 100 44 40 96 18c30-12 62-8 100-10z" fill="url(#g-c4)" opacity=".55"/>
+  <path transform="translate(400 0) scale(-1 1) translate(8 150) scale(0.96 0.92)" d="M196 8c62-4 124 22 160 74 34 50 40 116 30 178-10 64-30 126-80 160-48 32-118 26-178 14C70 422 22 392 8 336-6 280 12 218 22 160 32 100 44 40 96 18c30-12 62-8 100-10z" fill="url(#g-c4)"/>
+  <image href="/assets/photos/plus-next-season.webp" x="0" y="12" width="400" height="536" clip-path="url(#b-c4)" preserveAspectRatio="xMidYMid slice"/>
+  <g clip-path="url(#t-c4)"><image href="/assets/photos/plus-next-season-cut.webp" x="0" y="12" width="400" height="536" preserveAspectRatio="xMidYMid slice"/></g>
+</svg>
+  <h3>Your scholarship season, planned</h3>
+  <p>See which awards to apply for in the next four months, the week to start each one, and add the steps to your planner. Free accounts see the first 2.</p>
+</article>
+<article class="pcard">
+  <svg class="art" viewBox="0 0 400 560" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="g-c5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A9EAF7"/><stop offset="1" stop-color="#5ED8F0"/></linearGradient>
+    <clipPath id="b-c5"><path transform="translate(400 0) scale(-1 1) translate(8 150) scale(0.96 0.92)" d="M196 8c62-4 124 22 160 74 34 50 40 116 30 178-10 64-30 126-80 160-48 32-118 26-178 14C70 422 22 392 8 336-6 280 12 218 22 160 32 100 44 40 96 18c30-12 62-8 100-10z"/></clipPath>
+    <clipPath id="t-c5"><rect x="14" y="0" width="372" height="222"/></clipPath>
+  </defs>
+  <path transform="translate(400 0) scale(-1 1) translate(22 136) scale(0.94 0.92) rotate(-4 200 220)" d="M196 8c62-4 124 22 160 74 34 50 40 116 30 178-10 64-30 126-80 160-48 32-118 26-178 14C70 422 22 392 8 336-6 280 12 218 22 160 32 100 44 40 96 18c30-12 62-8 100-10z" fill="url(#g-c5)" opacity=".55"/>
+  <path transform="translate(400 0) scale(-1 1) translate(8 150) scale(0.96 0.92)" d="M196 8c62-4 124 22 160 74 34 50 40 116 30 178-10 64-30 126-80 160-48 32-118 26-178 14C70 422 22 392 8 336-6 280 12 218 22 160 32 100 44 40 96 18c30-12 62-8 100-10z" fill="url(#g-c5)"/>
+  <image href="/assets/photos/plus-siblings.webp" x="0" y="12" width="400" height="536" clip-path="url(#b-c5)" preserveAspectRatio="xMidYMid slice"/>
+  <g clip-path="url(#t-c5)"><image href="/assets/photos/plus-siblings-cut.webp" x="0" y="12" width="400" height="536" preserveAspectRatio="xMidYMid slice"/></g>
 </svg>
   <h3>One plan for the family</h3>
   <p>A parent can cover up to three children with one subscription. Each child gets everything in Plus.</p>
 </article>
     </div>
-    <p class="also">Plus also raises the monthly limits for <b>smart tags</b> (300), <b>photo reads</b> (60) and <b>questions to Ace</b> (40).</p>
+    <p class="also">Plus also raises the monthly limits for <b>smart tags</b> (300), <b>photo reads</b> (40) and <b>questions to Ace</b> (40).</p>
   </div>
 </section>
 
@@ -185,50 +218,20 @@
     <div class="head">
       <p class="eyebrow">Coming to Plus</p>
       <h2>What we're building <em>next.</em></h2>
-      <p class="lead">New features arrive in Plus at no extra cost, starting in time for the January scholarship deadlines.</p>
+      <p class="lead">New features arrive in Plus at no extra cost, next up in February.</p>
     </div>
-    <div class="pcards">
+    <div class="pcards c2">
 <article class="pcard">
   <svg class="art" viewBox="0 0 400 560" aria-hidden="true" focusable="false">
   <defs>
-    <linearGradient id="g-c10" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFC2B4"/><stop offset="1" stop-color="#FF8A73"/></linearGradient>
-    <clipPath id="b-c10"><path transform="translate(8 150) scale(0.96 0.92)" d="M196 8c62-4 124 22 160 74 34 50 40 116 30 178-10 64-30 126-80 160-48 32-118 26-178 14C70 422 22 392 8 336-6 280 12 218 22 160 32 100 44 40 96 18c30-12 62-8 100-10z"/></clipPath>
-    <clipPath id="t-c10"><rect x="14" y="0" width="372" height="176"/></clipPath>
+    <linearGradient id="g-c10" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE08A"/><stop offset="1" stop-color="#FFC93C"/></linearGradient>
+    <clipPath id="b-c10"><path transform="translate(400 0) scale(-1 1) translate(8 150) scale(0.96 0.92)" d="M196 8c62-4 124 22 160 74 34 50 40 116 30 178-10 64-30 126-80 160-48 32-118 26-178 14C70 422 22 392 8 336-6 280 12 218 22 160 32 100 44 40 96 18c30-12 62-8 100-10z"/></clipPath>
+    <clipPath id="t-c10"><rect x="14" y="0" width="372" height="300"/></clipPath>
   </defs>
-  <path transform="translate(22 136) scale(0.94 0.92) rotate(-4 200 220)" d="M196 8c62-4 124 22 160 74 34 50 40 116 30 178-10 64-30 126-80 160-48 32-118 26-178 14C70 422 22 392 8 336-6 280 12 218 22 160 32 100 44 40 96 18c30-12 62-8 100-10z" fill="url(#g-c10)" opacity=".55"/>
-  <path transform="translate(8 150) scale(0.96 0.92)" d="M196 8c62-4 124 22 160 74 34 50 40 116 30 178-10 64-30 126-80 160-48 32-118 26-178 14C70 422 22 392 8 336-6 280 12 218 22 160 32 100 44 40 96 18c30-12 62-8 100-10z" fill="url(#g-c10)"/>
-  <image href="/assets/photos/plus-next-review.webp" x="0" y="12" width="400" height="536" clip-path="url(#b-c10)" preserveAspectRatio="xMidYMid slice"/>
-  <g clip-path="url(#t-c10)"><image href="/assets/photos/plus-next-review-cut.webp" x="0" y="12" width="400" height="536" preserveAspectRatio="xMidYMid slice"/></g>
-</svg>
-  <span class="pill">Coming in January</span><h3>Essay review</h3>
-  <p>Check a draft against what the award actually asks for, with clear notes on what to strengthen. Free accounts get one review a month.</p>
-</article>
-<article class="pcard">
-  <svg class="art" viewBox="0 0 400 560" aria-hidden="true" focusable="false">
-  <defs>
-    <linearGradient id="g-c11" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8CF5D6"/><stop offset="1" stop-color="#2FD6A3"/></linearGradient>
-    <clipPath id="b-c11"><path transform="translate(400 0) scale(-1 1) translate(8 150) scale(0.96 0.92)" d="M196 8c62-4 124 22 160 74 34 50 40 116 30 178-10 64-30 126-80 160-48 32-118 26-178 14C70 422 22 392 8 336-6 280 12 218 22 160 32 100 44 40 96 18c30-12 62-8 100-10z"/></clipPath>
-    <clipPath id="t-c11"><rect x="14" y="0" width="372" height="262"/></clipPath>
-  </defs>
-  <path transform="translate(400 0) scale(-1 1) translate(22 136) scale(0.94 0.92) rotate(-4 200 220)" d="M196 8c62-4 124 22 160 74 34 50 40 116 30 178-10 64-30 126-80 160-48 32-118 26-178 14C70 422 22 392 8 336-6 280 12 218 22 160 32 100 44 40 96 18c30-12 62-8 100-10z" fill="url(#g-c11)" opacity=".55"/>
-  <path transform="translate(400 0) scale(-1 1) translate(8 150) scale(0.96 0.92)" d="M196 8c62-4 124 22 160 74 34 50 40 116 30 178-10 64-30 126-80 160-48 32-118 26-178 14C70 422 22 392 8 336-6 280 12 218 22 160 32 100 44 40 96 18c30-12 62-8 100-10z" fill="url(#g-c11)"/>
-  <image href="/assets/photos/plus-next-season.webp" x="0" y="12" width="400" height="536" clip-path="url(#b-c11)" preserveAspectRatio="xMidYMid slice"/>
-  <g clip-path="url(#t-c11)"><image href="/assets/photos/plus-next-season-cut.webp" x="0" y="12" width="400" height="536" preserveAspectRatio="xMidYMid slice"/></g>
-</svg>
-  <span class="pill">Coming in January</span><h3>Scholarship season plan</h3>
-  <p>A month-by-month plan of the awards you fit, with each deadline and what to get ready before it.</p>
-</article>
-<article class="pcard">
-  <svg class="art" viewBox="0 0 400 560" aria-hidden="true" focusable="false">
-  <defs>
-    <linearGradient id="g-c12" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE08A"/><stop offset="1" stop-color="#FFC93C"/></linearGradient>
-    <clipPath id="b-c12"><path transform="translate(400 0) scale(-1 1) translate(8 150) scale(0.96 0.92)" d="M196 8c62-4 124 22 160 74 34 50 40 116 30 178-10 64-30 126-80 160-48 32-118 26-178 14C70 422 22 392 8 336-6 280 12 218 22 160 32 100 44 40 96 18c30-12 62-8 100-10z"/></clipPath>
-    <clipPath id="t-c12"><rect x="14" y="0" width="372" height="300"/></clipPath>
-  </defs>
-  <path transform="translate(400 0) scale(-1 1) translate(22 136) scale(0.94 0.92) rotate(-4 200 220)" d="M196 8c62-4 124 22 160 74 34 50 40 116 30 178-10 64-30 126-80 160-48 32-118 26-178 14C70 422 22 392 8 336-6 280 12 218 22 160 32 100 44 40 96 18c30-12 62-8 100-10z" fill="url(#g-c12)" opacity=".55"/>
-  <path transform="translate(400 0) scale(-1 1) translate(8 150) scale(0.96 0.92)" d="M196 8c62-4 124 22 160 74 34 50 40 116 30 178-10 64-30 126-80 160-48 32-118 26-178 14C70 422 22 392 8 336-6 280 12 218 22 160 32 100 44 40 96 18c30-12 62-8 100-10z" fill="url(#g-c12)"/>
-  <image href="/assets/photos/plus-next-hours.webp" x="0" y="12" width="400" height="536" clip-path="url(#b-c12)" preserveAspectRatio="xMidYMid slice"/>
-  <g clip-path="url(#t-c12)"><image href="/assets/photos/plus-next-hours-cut.webp" x="0" y="12" width="400" height="536" preserveAspectRatio="xMidYMid slice"/></g>
+  <path transform="translate(400 0) scale(-1 1) translate(22 136) scale(0.94 0.92) rotate(-4 200 220)" d="M196 8c62-4 124 22 160 74 34 50 40 116 30 178-10 64-30 126-80 160-48 32-118 26-178 14C70 422 22 392 8 336-6 280 12 218 22 160 32 100 44 40 96 18c30-12 62-8 100-10z" fill="url(#g-c10)" opacity=".55"/>
+  <path transform="translate(400 0) scale(-1 1) translate(8 150) scale(0.96 0.92)" d="M196 8c62-4 124 22 160 74 34 50 40 116 30 178-10 64-30 126-80 160-48 32-118 26-178 14C70 422 22 392 8 336-6 280 12 218 22 160 32 100 44 40 96 18c30-12 62-8 100-10z" fill="url(#g-c10)"/>
+  <image href="/assets/photos/plus-next-hours.webp" x="0" y="12" width="400" height="536" clip-path="url(#b-c10)" preserveAspectRatio="xMidYMid slice"/>
+  <g clip-path="url(#t-c10)"><image href="/assets/photos/plus-next-hours-cut.webp" x="0" y="12" width="400" height="536" preserveAspectRatio="xMidYMid slice"/></g>
 </svg>
   <span class="pill">Coming in February</span><h3>Community hours, signed off</h3>
   <p>Log Ontario's 40 hours, get your supervisor's confirmation by email, and print your school board's form already filled in. The basics stay free.</p>
@@ -236,14 +239,14 @@
 <article class="pcard">
   <svg class="art" viewBox="0 0 400 560" aria-hidden="true" focusable="false">
   <defs>
-    <linearGradient id="g-c13" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9BCFF"/><stop offset="1" stop-color="#9B85FF"/></linearGradient>
-    <clipPath id="b-c13"><path transform="translate(400 0) scale(-1 1) translate(8 150) scale(0.96 0.92)" d="M196 8c62-4 124 22 160 74 34 50 40 116 30 178-10 64-30 126-80 160-48 32-118 26-178 14C70 422 22 392 8 336-6 280 12 218 22 160 32 100 44 40 96 18c30-12 62-8 100-10z"/></clipPath>
-    <clipPath id="t-c13"><rect x="14" y="0" width="372" height="176"/></clipPath>
+    <linearGradient id="g-c11" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9BCFF"/><stop offset="1" stop-color="#9B85FF"/></linearGradient>
+    <clipPath id="b-c11"><path transform="translate(400 0) scale(-1 1) translate(8 150) scale(0.96 0.92)" d="M196 8c62-4 124 22 160 74 34 50 40 116 30 178-10 64-30 126-80 160-48 32-118 26-178 14C70 422 22 392 8 336-6 280 12 218 22 160 32 100 44 40 96 18c30-12 62-8 100-10z"/></clipPath>
+    <clipPath id="t-c11"><rect x="14" y="0" width="372" height="176"/></clipPath>
   </defs>
-  <path transform="translate(400 0) scale(-1 1) translate(22 136) scale(0.94 0.92) rotate(-4 200 220)" d="M196 8c62-4 124 22 160 74 34 50 40 116 30 178-10 64-30 126-80 160-48 32-118 26-178 14C70 422 22 392 8 336-6 280 12 218 22 160 32 100 44 40 96 18c30-12 62-8 100-10z" fill="url(#g-c13)" opacity=".55"/>
-  <path transform="translate(400 0) scale(-1 1) translate(8 150) scale(0.96 0.92)" d="M196 8c62-4 124 22 160 74 34 50 40 116 30 178-10 64-30 126-80 160-48 32-118 26-178 14C70 422 22 392 8 336-6 280 12 218 22 160 32 100 44 40 96 18c30-12 62-8 100-10z" fill="url(#g-c13)"/>
-  <image href="/assets/photos/plus-next-milestone.webp" x="0" y="12" width="400" height="536" clip-path="url(#b-c13)" preserveAspectRatio="xMidYMid slice"/>
-  <g clip-path="url(#t-c13)"><image href="/assets/photos/plus-next-milestone-cut.webp" x="0" y="12" width="400" height="536" preserveAspectRatio="xMidYMid slice"/></g>
+  <path transform="translate(400 0) scale(-1 1) translate(22 136) scale(0.94 0.92) rotate(-4 200 220)" d="M196 8c62-4 124 22 160 74 34 50 40 116 30 178-10 64-30 126-80 160-48 32-118 26-178 14C70 422 22 392 8 336-6 280 12 218 22 160 32 100 44 40 96 18c30-12 62-8 100-10z" fill="url(#g-c11)" opacity=".55"/>
+  <path transform="translate(400 0) scale(-1 1) translate(8 150) scale(0.96 0.92)" d="M196 8c62-4 124 22 160 74 34 50 40 116 30 178-10 64-30 126-80 160-48 32-118 26-178 14C70 422 22 392 8 336-6 280 12 218 22 160 32 100 44 40 96 18c30-12 62-8 100-10z" fill="url(#g-c11)"/>
+  <image href="/assets/photos/plus-next-milestone.webp" x="0" y="12" width="400" height="536" clip-path="url(#b-c11)" preserveAspectRatio="xMidYMid slice"/>
+  <g clip-path="url(#t-c11)"><image href="/assets/photos/plus-next-milestone-cut.webp" x="0" y="12" width="400" height="536" preserveAspectRatio="xMidYMid slice"/></g>
 </svg>
   <span class="pill">Coming in February</span><h3>Milestones and a monthly report</h3>
   <p>Parents get a note when something big happens, like 40 hours done or an application sent, and a short report each month.</p>
@@ -267,8 +270,10 @@
 <tr><th scope="row">Scholarship matching and checklists</th><td>✓</td><td>✓</td></tr>
 <tr><th scope="row">Planner, timetable and reminders</th><td>✓</td><td>✓</td></tr>
 <tr><th scope="row">Essay first drafts</th><td>2 a month</td><td>15 a month</td></tr>
-<tr><th scope="row">Essay edits (shorter, sounds like me)</th><td>6 a month</td><td>40 a month</td></tr>
-<tr><th scope="row">Photo reads (certificates, posters)</th><td>10 a month</td><td>60 a month</td></tr>
+<tr><th scope="row">Essay edits (shorter, sounds like me)</th><td>6 a month</td><td>30 a month</td></tr>
+<tr><th scope="row">Essay reviews against the award</th><td>1 a month</td><td>20 a month</td></tr>
+<tr><th scope="row">Scholarship season plan</th><td>First 2 awards</td><td>Whole plan, in your planner</td></tr>
+<tr><th scope="row">Photo reads (certificates, posters)</th><td>10 a month</td><td>40 a month</td></tr>
 <tr><th scope="row">Smart tags for stories</th><td>50 a month</td><td>300 a month</td></tr>
 <tr><th scope="row">Study plans</th><td>1 a month</td><td>20 a month</td></tr>
 <tr><th scope="row">Questions to Ace</th><td>10 a month</td><td>40 a month</td></tr>
@@ -276,8 +281,6 @@
 <tr><th scope="row">The week ahead and Sunday email for parents</th><td>–</td><td>✓</td></tr>
 <tr><th scope="row">Cover up to three children</th><td>–</td><td>✓</td></tr>
 <tr class="soon-head"><th colspan="3" scope="rowgroup">Coming soon</th></tr>
-<tr class="soon"><th scope="row">Essay review against the award <span class="pill sm">Coming soon</span></th><td>1 a month</td><td>✓</td></tr>
-<tr class="soon"><th scope="row">Scholarship season plan <span class="pill sm">Coming soon</span></th><td>–</td><td>✓</td></tr>
 <tr class="soon"><th scope="row">Community hours with supervisor sign-off <span class="pill sm">Coming soon</span></th><td>Basics</td><td>✓</td></tr>
 <tr class="soon"><th scope="row">Parent milestones and a monthly report <span class="pill sm">Coming soon</span></th><td>–</td><td>✓</td></tr>
         </tbody>
@@ -342,6 +345,7 @@
         <div>
           <p class="foot-h">Ascea</p>
           <a href="/#how">How it works</a>
+          <a href="/scholarships/">Scholarships</a>
           <a href="/#planner">Planner</a>
           <a href="/#ace">Meet Ace</a>
           <a href="/#parents">For parents</a>
@@ -350,11 +354,21 @@
         <div>
           <p class="foot-h">Help</p>
           <a href="/help/">Help Center</a>
+          <a href="/guides/">Guides</a>
           <a href="/#faq">FAQ</a>
           <a href="/support/">Support</a>
           <a href="mailto:hello@ascea.ca">hello@ascea.ca</a>
         </div>
       </nav>
+    </div>
+    <div class="foot-connect">
+      <p class="foot-h">Follow Ascea</p>
+      <div class="social">
+        <a href="https://www.instagram.com/ascea.app/" aria-label="Ascea on Instagram" rel="me noopener" target="_blank"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg></a>
+        <a href="https://www.facebook.com/asceaapp" aria-label="Ascea on Facebook" rel="me noopener" target="_blank"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8.1v3h2.5V21h2.9z"/></svg></a>
+        <a href="https://www.linkedin.com/company/asceaapp/" aria-label="Ascea on LinkedIn" rel="me noopener" target="_blank"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M5.3 8.2h3v10.3h-3zM6.8 3.6a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5zM10.2 8.2h2.9v1.4c.4-.8 1.4-1.6 2.9-1.6 3.1 0 3.7 2 3.7 4.7v5.8h-3v-5.1c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7v5.2h-2.9z"/></svg></a>
+        <a href="https://www.youtube.com/@asceaapp" aria-label="Ascea on YouTube" rel="me noopener" target="_blank"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg></a>
+      </div>
     </div>
     <div class="foot-legal">
       <a href="/privacy/">Privacy</a>
