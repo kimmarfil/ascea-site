@@ -91,7 +91,9 @@
   .post li::marker { color: var(--teal); font-weight: 600; }
   .post a { color: var(--teal); font-weight: 600; }
   .post blockquote { margin: 24px 0 0; padding: 16px 20px; border-left: 4px solid var(--teal); background: var(--tint); border-radius: 0 14px 14px 0; }
-  .post blockquote p { color: var(--ink); }
+  .post blockquote p, .post blockquote li { color: var(--ink); }
+  .post blockquote > * { margin: 0; }
+  .post blockquote > * + * { margin-top: 14px; }
   .post .awards { margin-top: 24px; }
   .post .awards .group + .group { margin-top: 32px; }
   .post .awards .group > h2 { font-size: 22px; margin-top: 0; }
