@@ -77,6 +77,11 @@
   .cta-band h2 { font-size: clamp(26px, 3vw, 34px); }
   .cta-band p { margin-top: 8px; color: var(--text-dark); }
   .cta-band .ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+  .news-card { margin-top: 24px; background: #fff; border-radius: var(--radius); padding: clamp(24px, 4vw, 40px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 28px; align-items: center; box-shadow: 0 1px 0 rgba(11, 42, 44, .06), 0 20px 40px -28px rgba(11, 42, 44, .3); }
+  .news-card h2 { font-size: clamp(24px, 3vw, 30px); }
+  .news-card .copy p { margin-top: 10px; color: var(--ink-2); }
+  .news-card .news { padding: 0; box-shadow: none; background: transparent; }
+  @media (max-width: 960px) { .news-card { grid-template-columns: 1fr; } }
   @media (max-width: 960px) { .cols { grid-template-columns: 1fr; } .side { position: static; } .facts-grid { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 760px) { .sch-hero { padding-top: calc(60px + 24px); } }
   @media (max-width: 640px) { .facts-grid { grid-template-columns: 1fr; } .row { grid-template-columns: 1fr; } .row .amt, .row .when { text-align: left; } .cta-band { grid-template-columns: 1fr; } }
@@ -105,7 +110,7 @@
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/scholarships/">Scholarships</a><span aria-hidden="true">›</span><a href="/scholarships/ontario/">Ontario</a><span aria-hidden="true">›</span><span>Kids&#x27; Fish Art Contest</span></nav>
     <h1>Kids&#x27; Fish Art Contest</h1>
-    <p class="org">From Government of Ontario (Ministry of Natural Resources)</p><div class="facts-grid"><div class="fact "><p class="k">Award</p><p class="v">Recognition (no cash prize)</p><p class="s">1 per grade group (Grade 10-12 is one)</p></div><div class="fact open"><p class="k">Deadline</p><p class="v">January 2, 2027</p><p class="s">28 days left</p></div><div class="fact "><p class="k">Who can apply</p><p class="v">Grades 9 to 12</p><p class="s">Ontario</p></div><div class="fact "><p class="k">How you apply</p><p class="v">Creative work</p><p class="s">About 5 hours of work</p></div></div>
+    <p class="org">From Government of Ontario (Ministry of Natural Resources)</p><div class="facts-grid"><div class="fact "><p class="k">Award</p><p class="v">Recognition (no cash prize)</p><p class="s">1 per grade group (Grade 10-12 is one)</p></div><div class="fact open"><p class="k">Deadline</p><p class="v">January 2, 2027</p><p class="s">24 days left</p></div><div class="fact "><p class="k">Who can apply</p><p class="v">Grades 9 to 12</p><p class="s">Ontario</p></div><div class="fact "><p class="k">How you apply</p><p class="v">Creative work</p><p class="s">About 5 hours of work</p></div></div>
   </div>
 </section><section class="sch-body light">
   <div class="wrap cols">
@@ -146,7 +151,26 @@
   <div class="wrap"><div class="cta-band">
   <div><h2>See which ones fit you</h2><p>Ascea matches scholarships to what you already do, reminds you before deadlines and helps you draft essays from your own stories. Free for Canadian high-school students.</p></div>
   <div class="ctas"><a class="btn" href="https://app.ascea.ca/">Open Ascea</a><a class="store-badge" href="https://apps.apple.com/ca/app/apple-store/id6839507181?pt=129875682&amp;ct=site-scholarships&amp;mt=8"><img src="/assets/badges/app-store-white.svg" width="156" height="52" alt="Download on the App Store"></a></div>
-</div></div>
+</div><section class="news-card" aria-labelledby="news-h">
+  <div class="copy">
+    <h2 id="news-h">Get scholarship deadlines by email</h2>
+    <p>Once a month: Canadian scholarships closing soon, and new ones we've checked. For reminders about the awards you save, use the Ascea app.</p>
+  </div>
+  <form class="news" id="news" novalidate>
+    <label class="news-label" for="news-email">Email</label>
+    <input id="news-email" type="email" autocomplete="email" placeholder="you@example.com" required>
+    <label class="news-label" for="news-role">I'm a</label>
+    <select id="news-role">
+      <option value="student">Student</option>
+      <option value="parent">Parent</option>
+      <option value="educator">Teacher or guidance counsellor</option>
+      <option value="other">Other</option>
+    </select>
+    <label class="news-check"><input id="news-ok" type="checkbox"> <span>I'm 14 or older, and I'd like Ascea news by email. I can unsubscribe at any time. See our <a href="/privacy/">Privacy Policy</a>.</span></label>
+    <button class="btn" type="submit">Subscribe</button>
+    <p class="news-msg" id="news-msg" aria-live="polite"></p>
+  </form>
+</section></div>
 </section>
 </main>
 <footer class="foot">
@@ -195,6 +219,33 @@
   </div>
 </footer>
 <script src="/main.js?v=1" defer></script>
+<script>
+  // Ascea news sign-up: sends a confirmation email (double opt-in); see supabase/functions/newsletter.
+  (function () {
+    var form = document.getElementById('news');
+    if (!form) return;
+    var FN = 'https://hqeqjjkrgjxywkivdsjw.supabase.co/functions/v1/newsletter';
+    var KEY = 'sb_publishable_VtbGrXD8eGUiy6iDlAEWnA_9Ob72zd3'; // public key, safe to publish
+    var msg = document.getElementById('news-msg');
+    function say(t, bad) { msg.textContent = t; msg.className = 'news-msg' + (bad ? ' bad' : ''); }
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var email = document.getElementById('news-email').value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return say('Please enter a valid email address.', true);
+      if (!document.getElementById('news-ok').checked) return say('Please tick the box to say you’re 14 or older and want our emails.', true);
+      var btn = form.querySelector('button'); btn.disabled = true; say('Sending…');
+      fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY },
+        body: JSON.stringify({ action: 'subscribe', email: email, role: document.getElementById('news-role').value, age14: true }) })
+        .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+        .then(function (res) {
+          btn.disabled = false;
+          if (!res.ok) return say((res.d && res.d.error) || 'Something went wrong. Please try again.', true);
+          form.reset(); say('Almost done: check your email and tap the link to confirm.');
+        })
+        .catch(function () { btn.disabled = false; say('Couldn’t reach us. Check your connection and try again.', true); });
+    });
+  })();
+</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f5883ff92dfa446cbf353f7ae0cc06d6"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
