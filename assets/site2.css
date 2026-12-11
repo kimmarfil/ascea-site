@@ -228,3 +228,5 @@
 .x-rv.x-in { opacity: 1; transform: none; transition: opacity .5s ease, transform .6s cubic-bezier(.2, .8, .2, 1); }
 .x-award:active, .x-card:active { transform: scale(.99); }
 @media (prefers-reduced-motion: reduce) { .x-faq summary::after { transition: none; } .x-rv { opacity: 1; transform: none; } }
+/* "Coming soon" pill above a feature page's heading. */
+p.x-soon.x-soon.x-soon { display: inline-block; margin: 0 0 16px; padding: 5px 14px; border-radius: 999px; background: #FFF3CC; color: #7A5A00; font: 600 14px/1.4 var(--body); }

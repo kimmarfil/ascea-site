@@ -62,3 +62,5 @@
 .faq details.is-closing summary::after { transform: translateY(-50%); }
 /* Buttons press in slightly. */
 .btn:active { transform: translateY(0) scale(.98); }
+/* "Coming soon" badge on a feature that's announced before its app release. */
+.nav-soon { display: inline-block; margin-left: 8px; padding: 2px 8px; border-radius: 999px; background: #FFF3CC; color: #7A5A00; font: 600 11px/1.5 var(--body); letter-spacing: .01em; vertical-align: 2px; white-space: nowrap; }
