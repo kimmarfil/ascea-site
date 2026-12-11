@@ -77,6 +77,11 @@
   .cta-band h2 { font-size: clamp(26px, 3vw, 34px); }
   .cta-band p { margin-top: 8px; color: var(--text-dark); }
   .cta-band .ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+  .news-card { margin-top: 24px; background: #fff; border-radius: var(--radius); padding: clamp(24px, 4vw, 40px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 28px; align-items: center; box-shadow: 0 1px 0 rgba(11, 42, 44, .06), 0 20px 40px -28px rgba(11, 42, 44, .3); }
+  .news-card h2 { font-size: clamp(24px, 3vw, 30px); }
+  .news-card .copy p { margin-top: 10px; color: var(--ink-2); }
+  .news-card .news { padding: 0; box-shadow: none; background: transparent; }
+  @media (max-width: 960px) { .news-card { grid-template-columns: 1fr; } }
   @media (max-width: 960px) { .cols { grid-template-columns: 1fr; } .side { position: static; } .facts-grid { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 760px) { .sch-hero { padding-top: calc(60px + 24px); } }
   @media (max-width: 640px) { .facts-grid { grid-template-columns: 1fr; } .row { grid-template-columns: 1fr; } .row .amt, .row .when { text-align: left; } .cta-band { grid-template-columns: 1fr; } }
@@ -130,7 +135,7 @@
       <a href="/plus/">Plus</a>
       <a href="/#faq">FAQ</a>
     </nav>
-    <a class="btn small" href="https://app.ascea.ca/">Open app</a>
+    <a class="btn small" href="https://app.ascea.ca/?src=guide&amp;from=/guides/january-scholarship-deadlines-canada/">Open app</a>
   </div>
 </header>
 <main id="main">
@@ -203,7 +208,7 @@
 <p>Ascea matches scholarships to what you already do, shows you which ones to start and when, reminds you before each deadline and helps you draft essays from your own stories. It's free for Canadian high-school students, on the web and on iPhone and iPad.</p>
 <div class="news-box"><div><h3>Get the deadlines by email</h3><p>Ascea news: new scholarships, deadlines coming up and what's new in the app, about once a month. Unsubscribe any time.</p></div><a class="btn" href="/#updates">Sign up</a></div></article><div class="cta-band">
   <div><h2>See which ones fit you</h2><p>Ascea matches scholarships to what you already do, reminds you before deadlines and helps you draft essays from your own stories. Free for Canadian high-school students.</p></div>
-  <div class="ctas"><a class="btn" href="https://app.ascea.ca/">Open Ascea</a><a class="store-badge" href="https://apps.apple.com/ca/app/apple-store/id6839507181?pt=129875682&amp;ct=site-guides&amp;mt=8"><img src="/assets/badges/app-store-white.svg" width="156" height="52" alt="Download on the App Store"></a></div>
+  <div class="ctas"><a class="btn" href="https://app.ascea.ca/?src=guide&amp;from=/guides/january-scholarship-deadlines-canada/">Open Ascea</a><a class="store-badge" href="https://apps.apple.com/ca/app/apple-store/id6839507181?pt=129875682&amp;ct=site-guides&amp;mt=8"><img src="/assets/badges/app-store-white.svg" width="156" height="52" alt="Download on the App Store"></a></div>
 </div></div>
 </section>
 </main>
@@ -213,7 +218,7 @@
       <div class="foot-brand">
         <a class="brand" href="/" aria-label="Ascea home"><img src="/assets/mark.svg" width="28" height="28" alt=""><span>Ascea</span></a>
         <p>Turn what you do into scholarships. For Canadian high-school students, Grades 9 to 12.</p>
-        <a class="btn small" href="https://app.ascea.ca/">Open Ascea</a>
+        <a class="btn small" href="https://app.ascea.ca/?src=guide&amp;from=/guides/january-scholarship-deadlines-canada/">Open Ascea</a>
       </div>
       <nav class="foot-cols" aria-label="Footer">
         <div>
@@ -253,6 +258,7 @@
   </div>
 </footer>
 <script src="/main.js?v=1" defer></script>
+
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f5883ff92dfa446cbf353f7ae0cc06d6"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
