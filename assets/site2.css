@@ -178,6 +178,15 @@
   .x-fhero { padding-top: calc(60px + 40px); }
   .x-ctas .btn, .x-ctas .x-store { width: 100%; justify-content: center; }
   .x-ctas .x-store { width: auto; }
+  /* App Store badge + a button: one row, same height; the badge stays Apple's artwork, the button takes the rest. */
+  .x-ctas.has-store { flex-wrap: nowrap; align-items: stretch; gap: 10px; }
+  .x-ctas.has-store .x-store { flex: none; }
+  .x-ctas.has-store .btn { flex: 1 1 0; min-width: 0; width: auto; min-height: 52px; padding: 0 14px; font-size: 15px; line-height: 1.2; text-align: center; }
+  .x-wide { display: none; }
+}
+@media (max-width: 370px) {
+  .x-ctas.has-store .x-store, .x-ctas.has-store .x-store img { height: 46px; }
+  .x-ctas.has-store .btn { min-height: 46px; font-size: 14px; padding: 0 10px; }
 }
 @media (prefers-reduced-motion: reduce) { .x-award, .x-card { transition: none; } .x-award:hover, .x-card:hover { transform: none; } }
 .x-panel.deep .x-more { color: var(--glow); }
