@@ -5,10 +5,22 @@
 .nav-dd-btn:hover, .nav-dd-btn[data-current] { color: var(--glow); }
 .nav-dd-btn svg { transition: transform .2s ease; }
 .nav-dd.open .nav-dd-btn svg { transform: rotate(180deg); }
-.nav-dd-panel { display: none; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); width: 720px; margin-top: 10px; padding: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; background: #fff; border-radius: 22px; box-shadow: 0 0 0 1px rgba(11, 42, 44, .08), 0 30px 60px -24px rgba(4, 10, 14, .55); }
+.nav-dd-panel { display: grid; visibility: hidden; opacity: 0; pointer-events: none; transform: translate(-50%, 8px) scale(.98); transform-origin: 50% 0; transition: opacity .16s ease, transform .2s cubic-bezier(.2, .8, .2, 1), visibility 0s linear .2s; position: absolute; top: 100%; left: 50%; width: 720px; margin-top: 10px; padding: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; background: #fff; border-radius: 22px; box-shadow: 0 0 0 1px rgba(11, 42, 44, .08), 0 30px 60px -24px rgba(4, 10, 14, .55); }
 .nav-dd-panel::before { content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 14px; } /* keeps hover alive across the gap */
-.nav-dd.open .nav-dd-panel { display: grid; }
-@media (hover: hover) and (pointer: fine) { .nav-dd:hover .nav-dd-panel { display: grid; } }
+.nav-dd.open .nav-dd-panel { visibility: visible; opacity: 1; pointer-events: auto; transform: translate(-50%, 0) scale(1); transition: opacity .18s ease, transform .26s cubic-bezier(.2, .8, .2, 1), visibility 0s; }
+@media (hover: hover) and (pointer: fine) {
+  .nav-dd:hover .nav-dd-panel { visibility: visible; opacity: 1; pointer-events: auto; transform: translate(-50%, 0) scale(1); transition: opacity .18s ease .06s, transform .26s cubic-bezier(.2, .8, .2, 1) .06s, visibility 0s .06s; }
+  .nav-dd:hover .nav-dd-btn svg { transform: rotate(180deg); }
+}
+/* Items arrive one after another, a few milliseconds apart. */
+.nav-dd-item { opacity: 0; transform: translateY(4px); transition: opacity .2s ease, transform .25s cubic-bezier(.2, .8, .2, 1), background-color .15s ease; }
+.nav-dd.open .nav-dd-item, .nav-dd:hover .nav-dd-item { opacity: 1; transform: none; }
+.nav-dd-item:nth-child(2) { transition-delay: .02s, .02s, 0s; } .nav-dd-item:nth-child(3) { transition-delay: .04s, .04s, 0s; }
+.nav-dd-item:nth-child(4) { transition-delay: .06s, .06s, 0s; } .nav-dd-item:nth-child(5) { transition-delay: .08s, .08s, 0s; }
+.nav-dd-item:nth-child(6) { transition-delay: .1s, .1s, 0s; } .nav-dd-item:nth-child(7) { transition-delay: .12s, .12s, 0s; }
+.nav-dd-item:nth-child(8) { transition-delay: .14s, .14s, 0s; }
+.nav-dd-ic { transition: background-color .15s ease, color .15s ease, transform .2s ease; }
+.nav .nav-dd-item:hover .nav-dd-ic { background: var(--mint); color: var(--night); transform: scale(1.04); }
 .nav .nav-dd-item { display: flex; align-items: flex-start; gap: 14px; padding: 12px 14px; border-radius: 14px; color: var(--ink); text-decoration: none; }
 .nav .nav-dd-item:hover, .nav .nav-dd-item:focus-visible, .nav .nav-dd-item[aria-current="page"] { background: var(--mint-white); color: var(--ink); }
 .nav-dd-ic { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--tint); color: var(--teal); }
@@ -16,7 +28,7 @@
 .nav-dd-item small { display: block; margin-top: 2px; font-size: 14px; line-height: 1.45; color: var(--muted-light); }
 .top .nav-cta { flex: none; }
 .nav-burger { display: none; width: 44px; height: 44px; margin-right: -10px; border: 0; background: none; color: var(--cloud); cursor: pointer; place-items: center; }
-.nav-mobile { background: #070F1A; border-top: 1px solid rgba(143, 179, 174, .14); max-height: calc(100vh - 60px); overflow-y: auto; }
+.nav-mobile { opacity: 0; transform: translateY(-8px); transition: opacity .2s ease, transform .25s cubic-bezier(.2, .8, .2, 1); background: #070F1A; border-top: 1px solid rgba(143, 179, 174, .14); max-height: calc(100vh - 60px); overflow-y: auto; }
 .nav-mobile .wrap { display: grid; padding: 8px 0 24px; }
 .nav-mobile a, .nav-m-feat { display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 0; border: 0; border-bottom: 1px solid rgba(143, 179, 174, .14); background: none; color: var(--cloud); text-decoration: none; font: 500 18px/1 var(--body); text-align: left; cursor: pointer; }
 .nav-m-feat[aria-expanded="true"] svg { transform: rotate(180deg); }
@@ -37,3 +49,16 @@
 /* Footer: Features, Ascea and Help side by side (two columns on small phones). */
 .foot-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 640px; }
 @media (max-width: 520px) { .foot-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.nav-mobile.is-open { opacity: 1; transform: none; }
+.nav-m-feat svg { transition: transform .25s ease; }
+.nav-burger svg path { transition: transform .25s ease, opacity .2s ease; transform-origin: 12px 12px; }
+.top.menu-open .top-in > .nav-cta { opacity: 0; pointer-events: none; }
+.top .top-in > .nav-cta { transition: opacity .2s ease; }
+@media (prefers-reduced-motion: reduce) {
+  .nav-dd-panel, .nav-dd.open .nav-dd-panel, .nav-dd-item, .nav-mobile, .nav-m-feat svg { transition: none !important; }
+  .nav-dd-panel { transform: translate(-50%, 0); }
+}
+/* Accordions: the + turns back while closing (nav.js keeps [open] until the slide ends). */
+.faq details.is-closing summary::after { transform: translateY(-50%); }
+/* Buttons press in slightly. */
+.btn:active { transform: translateY(0) scale(.98); }

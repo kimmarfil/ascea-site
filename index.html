@@ -26,8 +26,8 @@
 <link rel="preload" href="/assets/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/styles.css?v=25">
-<link rel="stylesheet" href="/assets/site2.css?v=5">
-<link rel="stylesheet" href="/assets/nav.css?v=1">
+<link rel="stylesheet" href="/assets/site2.css?v=8">
+<link rel="stylesheet" href="/assets/nav.css?v=2">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": ["MobileApplication", "WebApplication"], "name": "Ascea", "url": "https://ascea.ca/", "installUrl": "https://apps.apple.com/ca/app/ascea/id6839507181", "operatingSystem": "iOS, iPadOS, any modern web browser", "applicationCategory": "EducationApplication", "browserRequirements": "Any modern web browser", "description": "Ascea shows Canadian high-school students real scholarships that fit them (184 and counting), then helps them apply using what they already do. Free on iPhone, iPad and in any browser.", "inLanguage": "en-CA", "audience": {"@type": "EducationalAudience", "educationalRole": "student", "audienceType": "Canadian high-school students, Grades 9 to 12"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}, "publisher": {"@type": "Organization", "name": "KGM Studio", "url": "https://kgmstudio.ca/"}, "sameAs": ["https://www.instagram.com/ascea.app/", "https://www.facebook.com/asceaapp", "https://www.linkedin.com/company/asceaapp/", "https://www.youtube.com/@asceaapp"]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Ascea", "url": "https://ascea.ca/", "inLanguage": "en-CA"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Ascea", "url": "https://ascea.ca/", "logo": "https://ascea.ca/assets/apple-touch-icon.png", "email": "hello@ascea.ca", "sameAs": ["https://www.instagram.com/ascea.app/", "https://www.facebook.com/asceaapp", "https://www.linkedin.com/company/asceaapp/", "https://www.youtube.com/@asceaapp"], "parentOrganization": {"@type": "Organization", "name": "KGM Studio", "url": "https://kgmstudio.ca/"}}</script>
@@ -243,15 +243,19 @@
       </div>
       <form class="x-news-form" id="news" novalidate>
         <div class="x-news-row">
-          <label class="x-sr" for="news-email">Email</label>
-          <input id="news-email" type="email" autocomplete="email" placeholder="Your email" required>
-          <label class="x-sr" for="news-role">I'm a</label>
-          <select id="news-role">
-            <option value="student">I'm a student</option>
-            <option value="parent">I'm a parent</option>
-            <option value="educator">I'm a teacher or counsellor</option>
-            <option value="other">Other</option>
-          </select>
+          <div class="x-news-field email">
+            <label class="x-sr" for="news-email">Email</label>
+            <input id="news-email" type="email" autocomplete="email" placeholder="Your email" required>
+          </div>
+          <div class="x-news-field role">
+            <label class="x-sr" for="news-role">I'm a</label>
+            <select id="news-role">
+              <option value="student">I'm a student</option>
+              <option value="parent">I'm a parent</option>
+              <option value="educator">I'm a teacher or counsellor</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
           <button class="btn" type="submit">Subscribe</button>
         </div>
         <label class="x-news-check"><input id="news-ok" type="checkbox"> <span>I'm 14 or older, and I'd like Ascea news by email. I can unsubscribe at any time. See our <a href="/privacy/">Privacy Policy</a>.</span></label>
@@ -315,7 +319,7 @@
   </div>
 </footer>
 <script src="/main.js?v=1" defer></script>
-<script src="/assets/nav.js?v=1" defer></script>
+<script src="/assets/nav.js?v=2" defer></script>
 <script>
   // Ascea news sign-up: sends a confirmation email (double opt-in); see supabase/functions/newsletter.
   (function () {
