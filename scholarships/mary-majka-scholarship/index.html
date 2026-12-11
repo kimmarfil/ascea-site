@@ -87,6 +87,7 @@
   @media (max-width: 640px) { .facts-grid { grid-template-columns: 1fr; } .row { grid-template-columns: 1fr; } .row .amt, .row .when { text-align: left; } .cta-band { grid-template-columns: 1fr; } }
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Scholarships", "item": "https://ascea.ca/scholarships/"}, {"@type": "ListItem", "position": 2, "name": "New Brunswick", "item": "https://ascea.ca/scholarships/new-brunswick/"}, {"@type": "ListItem", "position": 3, "name": "Mary Majka Scholarship", "item": "https://ascea.ca/scholarships/mary-majka-scholarship/"}]}</script>
+<link rel="stylesheet" href="/assets/nav.css?v=1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -94,15 +95,44 @@
   <div class="wrap top-in">
     <a class="brand" href="/" aria-label="Ascea home"><img src="/assets/mark.svg" width="34" height="34" alt=""><span>Ascea</span></a>
     <nav class="nav" aria-label="Main">
-      <a href="/#how">How it works</a>
+      <div class="nav-dd">
+        <button class="nav-dd-btn" type="button" aria-expanded="false" aria-controls="nav-features">Features <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="nav-dd-panel" id="nav-features">
+          <a class="nav-dd-item" href="/features/scholarship-matching/"><span class="nav-dd-ic"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5-9-5zM7 11.5V16c0 1.5 2.2 3 5 3s5-1.5 5-3v-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Scholarship matching</b><small>Real Canadian scholarships that fit you.</small></span></a>
+          <a class="nav-dd-item" href="/features/stories/"><span class="nav-dd-ic"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 4h10l4 4v12H5zM14 4v5h5M8 13h8M8 17h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Stories and résumé</b><small>Save what you do in 30 seconds.</small></span></a>
+          <a class="nav-dd-item" href="/features/essays/"><span class="nav-dd-ic"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Essays</b><small>A first draft in your own words.</small></span></a>
+          <a class="nav-dd-item" href="/help/timetable/"><span class="nav-dd-ic"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Planner</b><small>Your timetable, homework and deadlines.</small></span></a>
+          <a class="nav-dd-item" href="/help/community-hours/"><span class="nav-dd-ic"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Community hours</b><small>Track Ontario&#x27;s 40 hours.</small></span></a>
+          <a class="nav-dd-item" href="/features/for-parents/"><span class="nav-dd-ic"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c0-3 2.7-5 6-5s6 2 6 5M17 11a2.5 2.5 0 1 0 0-5M21 19c0-2.4-1.6-4-4-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>For parents</b><small>Follow along without hovering.</small></span></a>
+          <a class="nav-dd-item" href="/help/helpers/"><span class="nav-dd-ic"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3l2.4 5 5.6.8-4 3.9 1 5.5-5-2.7-5 2.7 1-5.5-4-3.9 5.6-.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Ace, your helper</b><small>Answers to questions about Ascea.</small></span></a>
+          <a class="nav-dd-item" href="/privacy/"><span class="nav-dd-ic"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 11h12v9H6zM9 11V8a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>Privacy and safety</b><small>How we protect students.</small></span></a>
+        </div>
+      </div>
       <a href="/scholarships/" aria-current="page">Scholarships</a>
-      <a href="/#planner">Planner</a>
-      <a href="/#ace">Meet Ace</a>
-      <a href="/#parents">Parents</a>
       <a href="/plus/">Plus</a>
-      <a href="/#faq">FAQ</a>
+      <a href="/help/">Help</a>
     </nav>
-    <a class="btn small" href="https://app.ascea.ca/?src=scholarship-page&amp;from=/scholarships/mary-majka-scholarship/">Open app</a>
+    <a class="btn small nav-cta" href="https://app.ascea.ca/?src=scholarship-page&amp;from=/scholarships/mary-majka-scholarship/" data-ios="https://apps.apple.com/ca/app/apple-store/id6839507181?pt=129875682&amp;ct=site-scholarships&amp;mt=8">Get the app</a>
+    <button class="nav-burger" type="button" aria-expanded="false" aria-controls="nav-mobile" aria-label="Menu"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+  </div>
+  <div class="nav-mobile" id="nav-mobile" hidden>
+    <div class="wrap">
+      <button class="nav-m-feat" type="button" aria-expanded="false" aria-controls="nav-m-list">Features <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="nav-m-list" id="nav-m-list" hidden>
+          <a href="/features/scholarship-matching/">Scholarship matching</a>
+          <a href="/features/stories/">Stories and résumé</a>
+          <a href="/features/essays/">Essays</a>
+          <a href="/help/timetable/">Planner</a>
+          <a href="/help/community-hours/">Community hours</a>
+          <a href="/features/for-parents/">For parents</a>
+          <a href="/help/helpers/">Ace, your helper</a>
+          <a href="/privacy/">Privacy and safety</a>
+      </div>
+      <a href="/scholarships/" aria-current="page">Scholarships</a>
+      <a href="/plus/">Plus</a>
+      <a href="/help/">Help</a>
+      <a class="btn nav-cta" href="https://app.ascea.ca/?src=scholarship-page&amp;from=/scholarships/mary-majka-scholarship/" data-ios="https://apps.apple.com/ca/app/apple-store/id6839507181?pt=129875682&amp;ct=site-scholarships&amp;mt=8">Get the app</a>
+    </div>
   </div>
 </header>
 <main id="main">
@@ -183,13 +213,21 @@
       </div>
       <nav class="foot-cols" aria-label="Footer">
         <div>
+          <p class="foot-h">Features</p>
+          <a href="/features/scholarship-matching/">Scholarship matching</a>
+          <a href="/features/stories/">Stories and résumé</a>
+          <a href="/features/essays/">Essays</a>
+          <a href="/help/timetable/">Planner</a>
+          <a href="/help/community-hours/">Community hours</a>
+          <a href="/features/for-parents/">For parents</a>
+          <a href="/help/helpers/">Ace, your helper</a>
+          <a href="/privacy/">Privacy and safety</a>
+        </div>
+        <div>
           <p class="foot-h">Ascea</p>
-          <a href="/#how">How it works</a>
           <a href="/scholarships/">Scholarships</a>
-          <a href="/#planner">Planner</a>
-          <a href="/#ace">Meet Ace</a>
-          <a href="/#parents">For parents</a>
           <a href="/plus/">Ascea Plus</a>
+          <a href="/guides/">Guides</a>
         </div>
         <div>
           <p class="foot-h">Help</p>
@@ -247,5 +285,6 @@
   })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f5883ff92dfa446cbf353f7ae0cc06d6"}'></script><!-- End Cloudflare Web Analytics -->
+<script src="/assets/nav.js?v=1" defer></script>
 </body>
 </html>

@@ -1,0 +1,39 @@
+/* ascea.ca menu: Features dropdown, Get the app, phone menu. Added to every English page by scripts/site_nav.py. */
+.nav { align-items: center; }
+.nav-dd { position: relative; }
+.nav-dd-btn { display: inline-flex; align-items: center; gap: 6px; padding: 12px 0; border: 0; background: none; cursor: pointer; font: 500 15px/1 var(--body); color: var(--text-dark); }
+.nav-dd-btn:hover, .nav-dd-btn[data-current] { color: var(--glow); }
+.nav-dd-btn svg { transition: transform .2s ease; }
+.nav-dd.open .nav-dd-btn svg { transform: rotate(180deg); }
+.nav-dd-panel { display: none; position: absolute; top: 100%; left: 50%; transform: translateX(-50%); width: 720px; margin-top: 10px; padding: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; background: #fff; border-radius: 22px; box-shadow: 0 0 0 1px rgba(11, 42, 44, .08), 0 30px 60px -24px rgba(4, 10, 14, .55); }
+.nav-dd-panel::before { content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 14px; } /* keeps hover alive across the gap */
+.nav-dd.open .nav-dd-panel { display: grid; }
+@media (hover: hover) and (pointer: fine) { .nav-dd:hover .nav-dd-panel { display: grid; } }
+.nav .nav-dd-item { display: flex; align-items: flex-start; gap: 14px; padding: 12px 14px; border-radius: 14px; color: var(--ink); text-decoration: none; }
+.nav .nav-dd-item:hover, .nav .nav-dd-item:focus-visible, .nav .nav-dd-item[aria-current="page"] { background: var(--mint-white); color: var(--ink); }
+.nav-dd-ic { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--tint); color: var(--teal); }
+.nav-dd-item b { display: block; font: 600 16px/1.3 var(--display); letter-spacing: -0.01em; }
+.nav-dd-item small { display: block; margin-top: 2px; font-size: 14px; line-height: 1.45; color: var(--muted-light); }
+.top .nav-cta { flex: none; }
+.nav-burger { display: none; width: 44px; height: 44px; margin-right: -10px; border: 0; background: none; color: var(--cloud); cursor: pointer; place-items: center; }
+.nav-mobile { background: #070F1A; border-top: 1px solid rgba(143, 179, 174, .14); max-height: calc(100vh - 60px); overflow-y: auto; }
+.nav-mobile .wrap { display: grid; padding: 8px 0 24px; }
+.nav-mobile a, .nav-m-feat { display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 0; border: 0; border-bottom: 1px solid rgba(143, 179, 174, .14); background: none; color: var(--cloud); text-decoration: none; font: 500 18px/1 var(--body); text-align: left; cursor: pointer; }
+.nav-m-feat[aria-expanded="true"] svg { transform: rotate(180deg); }
+.nav-m-list { display: grid; padding: 4px 0 8px 16px; border-bottom: 1px solid rgba(143, 179, 174, .14); }
+.nav-m-list[hidden] { display: none; }
+.nav-mobile .nav-m-list a { min-height: 44px; border: 0; font-size: 16px; color: var(--text-dark); }
+.nav-mobile a[aria-current="page"] { color: var(--glow); }
+.nav-mobile .btn.nav-cta { justify-content: center; margin-top: 20px; border: 0; background: var(--mint); border-radius: 999px; color: var(--night); font: 600 16px/1 var(--body); }
+.top.menu-open { background: #070F1A; }
+@media (max-width: 980px) {
+  .nav-burger { display: grid; }
+  .top .top-in > .nav-cta { margin-left: auto; }
+}
+@media (max-width: 520px) { .top .top-in > .nav-cta { display: none; } }
+@media (min-width: 981px) { .nav-mobile { display: none !important; } }
+@media (prefers-reduced-motion: reduce) { .nav-dd-btn svg { transition: none; } }
+.top.scrolled { background: rgba(7, 15, 26, .95); }
+/* Footer: Features, Ascea and Help side by side (two columns on small phones). */
+.foot-cols { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 640px; }
+@media (max-width: 520px) { .foot-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

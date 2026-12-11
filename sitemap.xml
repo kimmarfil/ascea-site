@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://ascea.ca/</loc></url>
+  <url><loc>https://ascea.ca/features/essays/</loc></url>
+  <url><loc>https://ascea.ca/features/for-parents/</loc></url>
+  <url><loc>https://ascea.ca/features/scholarship-matching/</loc></url>
+  <url><loc>https://ascea.ca/features/stories/</loc></url>
   <url><loc>https://ascea.ca/privacy/</loc></url>
   <url><loc>https://ascea.ca/privacy/fr/</loc></url>
   <url><loc>https://ascea.ca/terms/</loc></url>
