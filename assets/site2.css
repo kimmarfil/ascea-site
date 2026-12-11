@@ -251,3 +251,43 @@ p.x-soon.x-soon.x-soon { display: inline-block; margin: 0 0 16px; padding: 5px 1
   .x-wn-rel { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 24px; }
   .x-wn-when { flex-direction: row; align-items: center; gap: 12px; }
 }
+/* Home: "Ascea in three minutes" video. Ascea-styled click-to-play poster; YouTube loads only on play. */
+.x-video-in { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 64px); align-items: center; }
+.x-player { position: relative; aspect-ratio: 16 / 9; border-radius: 28px; overflow: hidden; background: var(--night);
+  box-shadow: 0 30px 80px -30px rgba(7,15,26,.55), inset 0 0 0 1px rgba(140,245,214,.12); }
+.x-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.x-poster { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; cursor: pointer; color: inherit; overflow: hidden;
+  background: radial-gradient(70% 90% at 85% 10%, rgba(47,214,163,.38), transparent 60%),
+              radial-gradient(60% 80% at 0% 100%, rgba(94,216,240,.20), transparent 60%), var(--night); }
+.x-poster-web { position: absolute; left: 7%; top: 12%; width: 72%; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.x-poster-phone { position: absolute; right: 8%; top: 22%; width: 22%; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.x-poster-phone .iphone { --w: 100% !important; width: 100%; }
+.x-poster::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7,15,26,0) 40%, rgba(7,15,26,.55)); }
+.x-play { position: absolute; z-index: 2; left: 50%; top: 50%; width: 96px; height: 96px; margin: -48px 0 0 -48px; border-radius: 50%;
+  display: grid; place-items: center; padding-left: 5px; background: var(--mint); color: #06231F;
+  box-shadow: 0 0 0 12px rgba(47,214,163,.22), 0 18px 40px -10px rgba(47,214,163,.6); transition: transform .3s, box-shadow .3s; }
+.x-poster:hover .x-play, .x-poster:focus-visible .x-play { transform: scale(1.07); box-shadow: 0 0 0 18px rgba(47,214,163,.2), 0 18px 40px -10px rgba(47,214,163,.7); }
+.x-poster:hover .x-poster-web { transform: translateY(-6px); }
+.x-poster:hover .x-poster-phone { transform: translateY(-10px); }
+.x-poster:focus-visible { outline: 3px solid var(--glow); outline-offset: -3px; }
+.x-poster-tag { position: absolute; z-index: 2; left: 24px; bottom: 22px; padding: 8px 16px; border-radius: 999px;
+  background: rgba(7,15,26,.72); backdrop-filter: blur(8px); color: #fff; font: 600 15px/1.4 var(--body); }
+.x-poster-tag b { margin-left: 8px; color: var(--glow); font-weight: 600; }
+.x-video-text .x-h2 em { color: var(--teal); font-style: normal; }
+.x-video-lead { margin: 18px 0 0; font-size: 18px; line-height: 1.6; color: var(--muted-light); }
+.x-chaps { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; }
+.x-chap { width: 100%; display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 0; border-radius: 14px; background: transparent;
+  color: var(--ink); font: 500 16px/1.3 var(--body); text-align: left; cursor: pointer; transition: background .2s; }
+.x-chap span { flex: none; min-width: 50px; padding: 3px 8px; border-radius: 999px; background: var(--tint); color: var(--teal); font: 600 13px/1.4 var(--body); text-align: center; font-variant-numeric: tabular-nums; }
+.x-chap:hover, .x-chap:focus-visible { background: var(--mint-white); }
+.x-video-note { margin: 20px 0 0; font-size: 14px; color: var(--muted-light); }
+.x-video-note a { color: var(--teal); }
+@media (max-width: 900px) {
+  .x-video-in { grid-template-columns: minmax(0, 1fr); }
+  .x-player { border-radius: 20px; }
+  .x-play { width: 72px; height: 72px; margin: -36px 0 0 -36px; }
+  .x-play svg { width: 26px; height: 26px; }
+  .x-poster-tag { left: 14px; bottom: 12px; padding: 6px 12px; font-size: 13px; }
+}
+@media (max-width: 520px) { .x-chaps { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .x-poster-web, .x-poster-phone, .x-play { transition: none; } }
