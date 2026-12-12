@@ -300,3 +300,7 @@ p.x-soon.x-soon.x-soon { display: inline-block; margin: 0 0 16px; padding: 5px 1
 }
 @media (max-width: 520px) { .x-chaps { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .x-poster-web, .x-poster-phone, .x-play { transition: none; } }
+
+/* Icon before a What's new item title (e.g. the phone on Ascea on Android). */
+.x-wn-icon { display: inline-block; vertical-align: -4px; margin-right: 8px; }
+.x-fine a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
