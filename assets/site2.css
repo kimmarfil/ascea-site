@@ -304,3 +304,4 @@ p.x-soon.x-soon.x-soon { display: inline-block; margin: 0 0 16px; padding: 5px 1
 /* Icon before a What's new item title (e.g. the phone on Ascea on Android). */
 .x-wn-icon { display: inline-block; vertical-align: -4px; margin-right: 8px; }
 .x-fine a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.x-wn-note.x-wn-tm { margin-top: 12px; font-size: 13px; }
