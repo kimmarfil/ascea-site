@@ -95,6 +95,30 @@
   </div>
 </section>
 
+<section class="fd-band" id="find" aria-label="Find scholarships open to you">
+  <div class="wrap">
+    <link rel="stylesheet" href="/scholarships/finder.css?v=834cb5aa">
+<div class="fd fd-strip" id="finder" data-full="0">
+  <div class="fd-title"><h2>See what&#39;s open to you</h2><p>No account needed.</p></div>
+  <form class="fd-form" action="/scholarships/" method="get" novalidate>
+    <div class="fd-field"><label for="fd-grade">Grade</label><select id="fd-grade" autocomplete="off"><option value="">Choose</option><option value="9">Grade 9</option><option value="10">Grade 10</option><option value="11">Grade 11</option><option value="12">Grade 12</option></select></div>
+    <div class="fd-field"><label for="fd-prov">Province or territory</label><select id="fd-prov" autocomplete="off"><option value="">Choose</option><option value="AB">Alberta</option><option value="BC">British Columbia</option><option value="MB">Manitoba</option><option value="NB">New Brunswick</option><option value="NL">Newfoundland and Labrador</option><option value="NT">Northwest Territories</option><option value="NS">Nova Scotia</option><option value="NU">Nunavut</option><option value="ON">Ontario</option><option value="PE">Prince Edward Island</option><option value="QC">Quebec</option><option value="SK">Saskatchewan</option><option value="YT">Yukon</option></select></div>
+    <button class="btn fd-go" type="submit">Find scholarships</button>
+  </form>
+  <p class="fd-msg" id="fd-msg" role="status"></p>
+  <div class="fd-out" id="fd-out" hidden>
+    <h3 class="fd-count" id="fd-count" tabindex="-1"></h3>
+    <p class="fd-note" id="fd-note"></p>
+    <div class="fd-list" id="fd-list"></div>
+    <a class="fd-all" id="fd-all" href="/scholarships/" hidden></a>
+    <div class="fd-next">
+      <p><b>Which ones fit you best?</b> Ascea compares them with what you already do, then reminds you before each deadline.</p>
+      <a class="btn" href="https://app.ascea.ca/?src=finder&amp;from=/">Find my best matches, free</a>
+    </div>
+  </div>
+</div>
+  </div>
+</section>
 <section class="x-white x-sec x-video-sec" id="tour">
   <div class="wrap x-video-in">
     <div class="x-player" data-yt="SIgRzLcTgRA">
@@ -380,6 +404,7 @@ if(window.innerWidth<900)p.scrollIntoView({behavior:'smooth',block:'center'});})
     });
   })();
 </script>
+<script src="/scholarships/finder.js?v=903e515e" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f5883ff92dfa446cbf353f7ae0cc06d6"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
