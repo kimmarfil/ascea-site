@@ -145,21 +145,21 @@
 </section><section class="sch-body light"><div class="wrap"><div class="group"><h2>Open now <small class="fine">(1)</small></h2><p>Deadlines confirmed on the official page, soonest first.</p><div class="list"><a class="row" href="/scholarships/nlta-scholarship/">
   <div><h3>NLTA Scholarship<span class="tag">Only some students</span></h3><p class="meta">Newfoundland and Labrador Teachers&#x27; Association · Grade 12</p></div>
   <div><p class="amt">$1,500</p><p class="when open">Due July 31, 2027</p></div>
-</a></div></div><div class="group"><h2>Coming up <small class="fine">(3)</small></h2><p>Dates based on last year's deadline. Check the official page before you plan around them.</p><div class="list"><a class="row" href="/scholarships/inuvialuit-education-foundation-scholarships/">
+</a></div></div><div class="group"><h2>Coming up <small class="fine">(4)</small></h2><p>Dates based on last year's deadline. Check the official page before you plan around them.</p><div class="list"><a class="row" href="/scholarships/inuvialuit-education-foundation-scholarships/">
   <div><h3>Inuvialuit Education Foundation Scholarships<span class="tag">Only some students</span></h3><p class="meta">Inuvialuit Regional Corporation · Grade 12</p></div>
   <div><p class="amt">Up to $1,000-$2,000</p><p class="when">Expected July 2027 (not confirmed)</p></div>
 </a><a class="row" href="/scholarships/manitoba-hydro-trio-award-indigenous-high-school-award/">
   <div><h3>Manitoba Hydro Trio Award (Indigenous high school award)<span class="tag">Only some students</span></h3><p class="meta">Manitoba Hydro · Grades 10 to 12</p></div>
   <div><p class="amt">Up to $500</p><p class="when">Expected July 2027 (not confirmed)</p></div>
+</a><a class="row" href="/scholarships/nunavut-mining-symposium-stem-business-and-economic-development-schola/">
+  <div><h3>Nunavut Mining Symposium STEM, Business and Economic Development Scholarship</h3><p class="meta">Nunavut Mining Symposium Society · Grade 12</p></div>
+  <div><p class="amt">$2,500</p><p class="when">Expected July 2027 (not confirmed)</p></div>
 </a><a class="row" href="/scholarships/alexander-rutherford-high-school-achievement-scholarship/">
   <div><h3>Alexander Rutherford High School Achievement Scholarship</h3><p class="meta">Alberta Student Aid (Government of Alberta) · Grades 10 to 12</p></div>
   <div><p class="amt">Up to $2,500</p><p class="when">Expected July 2027 (not confirmed)</p></div>
-</a></div></div><div class="group"><h2>Closed for now <small class="fine">(5)</small></h2><p>The last deadline has passed. Most come back each year; check the official page for the next round.</p><div class="list"><a class="row" href="/scholarships/northwestel-northern-futures-scholarship/">
+</a></div></div><div class="group"><h2>Closed for now <small class="fine">(4)</small></h2><p>The last deadline has passed. Most come back each year; check the official page for the next round.</p><div class="list"><a class="row" href="/scholarships/northwestel-northern-futures-scholarship/">
   <div><h3>Northwestel Northern Futures Scholarship</h3><p class="meta">Northwestel · Grade 12</p></div>
   <div><p class="amt">$4,000 + internship priority</p><p class="when">Closed for now · last due July 2026</p></div>
-</a><a class="row" href="/scholarships/nunavut-mining-symposium-stem-business-and-economic-development-schola/">
-  <div><h3>Nunavut Mining Symposium STEM, Business and Economic Development Scholarship</h3><p class="meta">Nunavut Mining Symposium Society · Grade 12</p></div>
-  <div><p class="amt">$2,500</p><p class="when">Closed for now · last due July 2027</p></div>
 </a><a class="row" href="/scholarships/whsc-annual-student-scholarship-contest/">
   <div><h3>WHSC Annual Student Scholarship Contest</h3><p class="meta">Workers Health &amp; Safety Centre · Grade 12</p></div>
   <div><p class="amt">Up to $6,000</p><p class="when">Closed for now · last due July 2026</p></div>
@@ -188,6 +188,7 @@
       <option value="other">Other</option>
     </select>
     <label class="news-check"><input id="news-ok" type="checkbox"> <span>I'm 14 or older, and I'd like Ascea news by email. I can unsubscribe at any time. See our <a href="/privacy/">Privacy Policy</a>.</span></label>
+    <div style="position:absolute;left:-9999px" aria-hidden="true"><label>Leave this empty <input id="news-website" type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
     <button class="btn" type="submit">Subscribe</button>
     <p class="news-msg" id="news-msg" aria-live="polite"></p>
   </form>
@@ -257,6 +258,7 @@
     var FN = 'https://hqeqjjkrgjxywkivdsjw.supabase.co/functions/v1/newsletter';
     var KEY = 'sb_publishable_VtbGrXD8eGUiy6iDlAEWnA_9Ob72zd3'; // public key, safe to publish
     var msg = document.getElementById('news-msg');
+    var opened = Date.now(); // the server ignores forms sent within seconds of opening (bots)
     function say(t, bad) { msg.textContent = t; msg.className = 'news-msg' + (bad ? ' bad' : ''); }
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -265,7 +267,8 @@
       if (!document.getElementById('news-ok').checked) return say('Please tick the box to say you’re 14 or older and want our emails.', true);
       var btn = form.querySelector('button'); btn.disabled = true; say('Sending…');
       fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY },
-        body: JSON.stringify({ action: 'subscribe', email: email, role: document.getElementById('news-role').value, age14: true }) })
+        body: JSON.stringify({ action: 'subscribe', email: email, role: document.getElementById('news-role').value, age14: true,
+          website: document.getElementById('news-website').value, open_ms: Date.now() - opened }) })
         .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
         .then(function (res) {
           btn.disabled = false;

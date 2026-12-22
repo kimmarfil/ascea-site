@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cmolik Foundation Undergraduate Scholarship: Up to $60,000 over 5 yrs, usually due in February · Ascea</title>
-<meta name="description" content="Cmolik Foundation Undergraduate Scholarship from The Cmolik Foundation: Up to $60,000 over 5 yrs, Grade 12, British Columbia. Who can apply, what winners get and how to apply, usually due in February.">
+<title>Cmolik Foundation Undergraduate Scholarship: Up to $60,000 over 5 yrs, deadline February 7, 2027 · Ascea</title>
+<meta name="description" content="Cmolik Foundation Undergraduate Scholarship from The Cmolik Foundation: Up to $60,000 over 5 yrs, Grade 12, British Columbia. Who can apply, what winners get and how to apply, deadline February 7, 2027.">
 <link rel="canonical" href="https://ascea.ca/scholarships/cmolik-foundation-undergraduate-scholarship/">
 <meta name="theme-color" content="#070F1A">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ascea">
-<meta property="og:title" content="Cmolik Foundation Undergraduate Scholarship: Up to $60,000 over 5 yrs, usually due in February · Ascea">
-<meta property="og:description" content="Cmolik Foundation Undergraduate Scholarship from The Cmolik Foundation: Up to $60,000 over 5 yrs, Grade 12, British Columbia. Who can apply, what winners get and how to apply, usually due in February.">
+<meta property="og:title" content="Cmolik Foundation Undergraduate Scholarship: Up to $60,000 over 5 yrs, deadline February 7, 2027 · Ascea">
+<meta property="og:description" content="Cmolik Foundation Undergraduate Scholarship from The Cmolik Foundation: Up to $60,000 over 5 yrs, Grade 12, British Columbia. Who can apply, what winners get and how to apply, deadline February 7, 2027.">
 <meta property="og:url" content="https://ascea.ca/scholarships/cmolik-foundation-undergraduate-scholarship/">
 <meta property="og:image" content="https://ascea.ca/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -140,7 +140,7 @@
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/scholarships/">Scholarships</a><span aria-hidden="true">›</span><a href="/scholarships/british-columbia/">British Columbia</a><span aria-hidden="true">›</span><span>Cmolik Foundation Undergraduate Scholarship</span></nav>
     <h1>Cmolik Foundation Undergraduate Scholarship</h1>
-    <p class="org">From The Cmolik Foundation</p><p class="only"><b>Only for:</b> Students who faced adversity, with family income up to $80,000</p><div class="facts-grid"><div class="fact "><p class="k">Award</p><p class="v">Up to $60,000 over 5 yrs</p><p class="s">Up to 25 a year</p></div><div class="fact "><p class="k">Deadline</p><p class="v">Around February 2027</p><p class="s">Based on last year&#x27;s date, not confirmed yet</p></div><div class="fact "><p class="k">Who can apply</p><p class="v">Grade 12</p><p class="s">British Columbia</p></div><div class="fact "><p class="k">How you apply</p><p class="v">Nomination</p><p class="s">About 12 hours of work</p></div></div>
+    <p class="org">From The Cmolik Foundation</p><p class="only"><b>Only for:</b> Students who faced adversity, with family income up to $80,000</p><div class="facts-grid"><div class="fact "><p class="k">Award</p><p class="v">Up to $60,000 over 5 yrs</p><p class="s">Up to 25 a year</p></div><div class="fact open"><p class="k">Deadline</p><p class="v">February 7, 2027</p><p class="s">47 days left</p></div><div class="fact "><p class="k">Who can apply</p><p class="v">Grade 12</p><p class="s">British Columbia</p></div><div class="fact "><p class="k">How you apply</p><p class="v">Nomination</p><p class="s">About 12 hours of work</p></div></div>
   </div>
 </section><section class="sch-body light">
   <div class="wrap cols">
@@ -166,9 +166,9 @@
     <aside class="side">
   <div class="card">
     <h3>Before you apply</h3>
-    <p class="checked">We couldn't open the official page on <b>December 21, 2026</b>. Check it before you apply.</p>
+    <p class="checked">Checked against the official page on <b>December 22, 2026</b>.</p>
     <p>Details can change. Always read the official page before you start.</p>
-    <a class="btn" href="https://thecmolikfoundation.com/undergraduate/" rel="noopener" target="_blank">Official page</a>
+    <a class="btn" href="https://thecmolikfoundation.com/" rel="noopener" target="_blank">Official page</a>
     <p class="checked"><a href="/scholarships/how-we-check/">How we check scholarships</a></p>
   </div>
   <div class="card">
@@ -197,6 +197,7 @@
       <option value="other">Other</option>
     </select>
     <label class="news-check"><input id="news-ok" type="checkbox"> <span>I'm 14 or older, and I'd like Ascea news by email. I can unsubscribe at any time. See our <a href="/privacy/">Privacy Policy</a>.</span></label>
+    <div style="position:absolute;left:-9999px" aria-hidden="true"><label>Leave this empty <input id="news-website" type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
     <button class="btn" type="submit">Subscribe</button>
     <p class="news-msg" id="news-msg" aria-live="polite"></p>
   </form>
@@ -267,6 +268,7 @@
     var FN = 'https://hqeqjjkrgjxywkivdsjw.supabase.co/functions/v1/newsletter';
     var KEY = 'sb_publishable_VtbGrXD8eGUiy6iDlAEWnA_9Ob72zd3'; // public key, safe to publish
     var msg = document.getElementById('news-msg');
+    var opened = Date.now(); // the server ignores forms sent within seconds of opening (bots)
     function say(t, bad) { msg.textContent = t; msg.className = 'news-msg' + (bad ? ' bad' : ''); }
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -275,7 +277,8 @@
       if (!document.getElementById('news-ok').checked) return say('Please tick the box to say you’re 14 or older and want our emails.', true);
       var btn = form.querySelector('button'); btn.disabled = true; say('Sending…');
       fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY },
-        body: JSON.stringify({ action: 'subscribe', email: email, role: document.getElementById('news-role').value, age14: true }) })
+        body: JSON.stringify({ action: 'subscribe', email: email, role: document.getElementById('news-role').value, age14: true,
+          website: document.getElementById('news-website').value, open_ms: Date.now() - opened }) })
         .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
         .then(function (res) {
           btn.disabled = false;

@@ -144,7 +144,7 @@
   </div>
 </section><section class="sch-body light">
   <div class="wrap cols">
-    <div><div class="block"><h2>Who can apply</h2><p>Students aged 18 or under taking at least one Secondary I to V course recognized by Quebec&#x27;s Education Ministry, competing in teams through a regional final.</p></div><div class="block"><h2>What winners get</h2><ul><li>Quebec final: $1,000 gold, $750 silver, $500 bronze per cycle; $250 theme prizes (2026)</li><li>Trophy (gold)</li><li>Medal</li><li>Girls&#x27; draw: 1 year engineering tuition at Université de Sherbrooke</li><li>Winners: 3 medals per cycle (2 cycles) plus 6 theme prizes</li></ul></div><div class="block"><h2>How to apply</h2><ol><li>Form a team and register with your regional organizer.</li><li>Build a prototype that launches tennis balls at targets in sequence.</li><li>Write a team report.</li><li>Compete at the regional final starting April 16, 2027.</li></ol></div><div class="block"><h2>What to have ready</h2><ul><li>Team members</li><li>Prototype</li><li>Team report</li><li>Possible regional fee</li></ul></div><div class="block"><h2>More for Grades 9 to 11 students in Quebec</h2><div class="list"><a class="row" href="/scholarships/bourses-detudes-jeunes-athletes-2027-young-athletes-study-scholarships/">
+    <div><div class="block"><h2>Who can apply</h2><p>Students aged 18 or under taking at least one Secondary I to V course recognized by Quebec&#x27;s Education Ministry, competing in teams through a regional final.</p></div><div class="block"><h2>What winners get</h2><ul><li>Quebec final: $1,000 gold, $750 silver, $500 bronze per cycle; $250 theme prizes (2026)</li><li>Trophy (gold)</li><li>Medal</li><li>Girls&#x27; draw: 1 year engineering tuition at Université de Sherbrooke</li><li>Winners: 3 medals per cycle (2 cycles) plus 6 theme prizes</li></ul></div><div class="block"><h2>How to apply</h2><ol><li>Form a team and register with your regional organizer now. Each region sets its own closing date.</li><li>Build a prototype that launches tennis balls at targets in sequence.</li><li>Write a team report.</li><li>Compete at your regional final, April 16 to May 1, 2027.</li></ol></div><div class="block"><h2>What to have ready</h2><ul><li>Team members</li><li>Prototype</li><li>Team report</li><li>Possible regional fee</li></ul></div><div class="block"><h2>More for Grades 9 to 11 students in Quebec</h2><div class="list"><a class="row" href="/scholarships/bourses-detudes-jeunes-athletes-2027-young-athletes-study-scholarships/">
   <div><h3>Bourses d&#x27;études Jeunes athlètes 2027 (Young Athletes Study Scholarships)<span class="tag">Only some students</span></h3><p class="meta">Le Journal de Montréal and Le Journal de Québec, with partners · Grades 9 to 12</p></div>
   <div><p class="amt">Up to $5,000</p><p class="when open">Due January 10, 2027</p></div>
 </a><a class="row" href="/scholarships/ingenious-youth-innovation-challenge/">
@@ -166,9 +166,9 @@
     <aside class="side">
   <div class="card">
     <h3>Before you apply</h3>
-    <p class="checked">We couldn't open the official page on <b>December 20, 2026</b>. Check it before you apply.</p>
+    <p class="checked">Checked against the official page on <b>December 22, 2026</b>.</p>
     <p>Details can change. Always read the official page before you start.</p>
-    <a class="btn" href="https://technoscience.ca/wp-content/uploads/2026/08/2027_DGI_Reglements.pdf" rel="noopener" target="_blank">Official page</a>
+    <a class="btn" href="https://technoscience.ca/programmes/defi-genie-inventif/inscription/" rel="noopener" target="_blank">Official page</a>
     <p class="checked"><a href="/scholarships/how-we-check/">How we check scholarships</a></p>
   </div>
   <div class="card">
@@ -197,6 +197,7 @@
       <option value="other">Other</option>
     </select>
     <label class="news-check"><input id="news-ok" type="checkbox"> <span>I'm 14 or older, and I'd like Ascea news by email. I can unsubscribe at any time. See our <a href="/privacy/">Privacy Policy</a>.</span></label>
+    <div style="position:absolute;left:-9999px" aria-hidden="true"><label>Leave this empty <input id="news-website" type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
     <button class="btn" type="submit">Subscribe</button>
     <p class="news-msg" id="news-msg" aria-live="polite"></p>
   </form>
@@ -267,6 +268,7 @@
     var FN = 'https://hqeqjjkrgjxywkivdsjw.supabase.co/functions/v1/newsletter';
     var KEY = 'sb_publishable_VtbGrXD8eGUiy6iDlAEWnA_9Ob72zd3'; // public key, safe to publish
     var msg = document.getElementById('news-msg');
+    var opened = Date.now(); // the server ignores forms sent within seconds of opening (bots)
     function say(t, bad) { msg.textContent = t; msg.className = 'news-msg' + (bad ? ' bad' : ''); }
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -275,7 +277,8 @@
       if (!document.getElementById('news-ok').checked) return say('Please tick the box to say you’re 14 or older and want our emails.', true);
       var btn = form.querySelector('button'); btn.disabled = true; say('Sending…');
       fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY },
-        body: JSON.stringify({ action: 'subscribe', email: email, role: document.getElementById('news-role').value, age14: true }) })
+        body: JSON.stringify({ action: 'subscribe', email: email, role: document.getElementById('news-role').value, age14: true,
+          website: document.getElementById('news-website').value, open_ms: Date.now() - opened }) })
         .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
         .then(function (res) {
           btn.disabled = false;

@@ -142,12 +142,15 @@
     <h1>Scholarships due in February</h1>
     <p class="lead">Canadian high-school scholarships with a deadline in February. Start a few weeks before: most ask for an essay, a reference or both.</p>
   </div>
-</section><section class="sch-body light"><div class="wrap"><div class="group"><h2>Open now <small class="fine">(11)</small></h2><p>Deadlines confirmed on the official page, soonest first.</p><div class="list"><a class="row" href="/scholarships/lieutenant-governors-youth-medal/">
+</section><section class="sch-body light"><div class="wrap"><div class="group"><h2>Open now <small class="fine">(12)</small></h2><p>Deadlines confirmed on the official page, soonest first.</p><div class="list"><a class="row" href="/scholarships/lieutenant-governors-youth-medal/">
   <div><h3>Lieutenant Governor&#x27;s Youth Medal</h3><p class="meta">Lieutenant Governor of Québec · Grades 9 to 11</p></div>
   <div><p class="amt">Recognition (no cash prize)</p><p class="when open">Due February 1, 2027</p></div>
 </a><a class="row" href="/scholarships/artsnb-arts-scholarships/">
   <div><h3>artsnb Arts Scholarships</h3><p class="meta">New Brunswick Arts Board (artsnb) · Grades 11 to 12</p></div>
   <div><p class="amt">Up to $2,500</p><p class="when open">Due February 1, 2027</p></div>
+</a><a class="row" href="/scholarships/cmolik-foundation-undergraduate-scholarship/">
+  <div><h3>Cmolik Foundation Undergraduate Scholarship<span class="tag">Only some students</span></h3><p class="meta">The Cmolik Foundation · Grade 12</p></div>
+  <div><p class="amt">Up to $60,000 over 5 yrs</p><p class="when open">Due February 7, 2027</p></div>
 </a><a class="row" href="/scholarships/honouring-spirit-indigenous-student-awards/">
   <div><h3>Honouring Spirit: Indigenous Student Awards<span class="tag">Only some students</span></h3><p class="meta">Alberta School Boards Association · Grades 9 to 12</p></div>
   <div><p class="amt">$2,500 + star blanket</p><p class="when open">Due February 9, 2027</p></div>
@@ -175,10 +178,7 @@
 </a><a class="row" href="/scholarships/youth-video-contest-safety-in-the-workplace/">
   <div><h3>Youth Video Contest: Safety in the Workplace</h3><p class="meta">Government of Ontario (Ministry of Labour) · Grades 9 to 12</p></div>
   <div><p class="amt">$1,000 + $1,000 to school</p><p class="when open">Due February 26, 2027</p></div>
-</a></div></div><div class="group"><h2>Coming up <small class="fine">(4)</small></h2><p>Dates based on last year's deadline. Check the official page before you plan around them.</p><div class="list"><a class="row" href="/scholarships/cmolik-foundation-undergraduate-scholarship/">
-  <div><h3>Cmolik Foundation Undergraduate Scholarship<span class="tag">Only some students</span></h3><p class="meta">The Cmolik Foundation · Grade 12</p></div>
-  <div><p class="amt">Up to $60,000 over 5 yrs</p><p class="when">Expected February 2027 (not confirmed)</p></div>
-</a><a class="row" href="/scholarships/grant-macewan-united-world-college-scholarship/">
+</a></div></div><div class="group"><h2>Coming up <small class="fine">(3)</small></h2><p>Dates based on last year's deadline. Check the official page before you plan around them.</p><div class="list"><a class="row" href="/scholarships/grant-macewan-united-world-college-scholarship/">
   <div><h3>Grant MacEwan United World College Scholarship</h3><p class="meta">Alberta Student Aid / Alberta Heritage Scholarship Fund · Grade 11</p></div>
   <div><p class="amt">Full UWC costs, 2 yrs</p><p class="when">Expected February 2027 (not confirmed)</p></div>
 </a><a class="row" href="/scholarships/expo-sciences-hydro-quebec-quebec-science-fairs/">
@@ -215,6 +215,7 @@
       <option value="other">Other</option>
     </select>
     <label class="news-check"><input id="news-ok" type="checkbox"> <span>I'm 14 or older, and I'd like Ascea news by email. I can unsubscribe at any time. See our <a href="/privacy/">Privacy Policy</a>.</span></label>
+    <div style="position:absolute;left:-9999px" aria-hidden="true"><label>Leave this empty <input id="news-website" type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
     <button class="btn" type="submit">Subscribe</button>
     <p class="news-msg" id="news-msg" aria-live="polite"></p>
   </form>
@@ -284,6 +285,7 @@
     var FN = 'https://hqeqjjkrgjxywkivdsjw.supabase.co/functions/v1/newsletter';
     var KEY = 'sb_publishable_VtbGrXD8eGUiy6iDlAEWnA_9Ob72zd3'; // public key, safe to publish
     var msg = document.getElementById('news-msg');
+    var opened = Date.now(); // the server ignores forms sent within seconds of opening (bots)
     function say(t, bad) { msg.textContent = t; msg.className = 'news-msg' + (bad ? ' bad' : ''); }
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -292,7 +294,8 @@
       if (!document.getElementById('news-ok').checked) return say('Please tick the box to say you’re 14 or older and want our emails.', true);
       var btn = form.querySelector('button'); btn.disabled = true; say('Sending…');
       fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY },
-        body: JSON.stringify({ action: 'subscribe', email: email, role: document.getElementById('news-role').value, age14: true }) })
+        body: JSON.stringify({ action: 'subscribe', email: email, role: document.getElementById('news-role').value, age14: true,
+          website: document.getElementById('news-website').value, open_ms: Date.now() - opened }) })
         .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
         .then(function (res) {
           btn.disabled = false;

@@ -142,7 +142,7 @@
     <h1>Scholarships for Yukon high-school students</h1>
     <p class="lead">Awards open to Grade 9 to 12 students in Yukon, including the ones open across Canada.</p>
   </div>
-</section><section class="sch-body light"><div class="wrap"><div class="group"><h2>Open now <small class="fine">(11)</small></h2><p>Deadlines confirmed on the official page, soonest first.</p><div class="list"><a class="row" href="/scholarships/ingenious-youth-innovation-challenge/">
+</section><section class="sch-body light"><div class="wrap"><div class="group"><h2>Open now <small class="fine">(10)</small></h2><p>Deadlines confirmed on the official page, soonest first.</p><div class="list"><a class="row" href="/scholarships/ingenious-youth-innovation-challenge/">
   <div><h3>Ingenious+ Youth Innovation Challenge<span class="tag ca">Canada-wide</span></h3><p class="meta">Rideau Hall Foundation · Grades 9 to 12</p></div>
   <div><p class="amt">$1,000 to $10,000</p><p class="when open">Due January 13, 2027</p></div>
 </a><a class="row" href="/scholarships/horizon-academic-essay-prize-2027/">
@@ -166,18 +166,18 @@
 </a><a class="row" href="/scholarships/jessamy-stursberg-poetry-prize-for-canadian-youth/">
   <div><h3>Jessamy Stursberg Poetry Prize for Canadian Youth<span class="tag ca">Canada-wide</span></h3><p class="meta">League of Canadian Poets · Grades 9 to 12</p></div>
   <div><p class="amt">$450</p><p class="when open">Due April 30, 2027</p></div>
-</a><a class="row" href="/scholarships/outstanding-youth-achievement-award/">
-  <div><h3>Outstanding Youth Achievement Award</h3><p class="meta">Government of Yukon Youth Directorate and Office of the Commissioner · Grades 10 to 12</p></div>
-  <div><p class="amt">$250 + poster</p><p class="when open">Due May 1, 2027</p></div>
 </a><a class="row" href="/scholarships/josie-gould-memorial-scholarship/">
   <div><h3>Josie Gould Memorial Scholarship<span class="tag ca">Canada-wide</span><span class="tag">Only some students</span></h3><p class="meta">Union of Northern Workers · Grade 12</p></div>
   <div><p class="amt">See the official page</p><p class="when open">Due June 30, 2027</p></div>
 </a><a class="row" href="/scholarships/ufcw-canada-bdm-scholarship/">
   <div><h3>UFCW Canada – BDM Scholarship<span class="tag ca">Canada-wide</span><span class="tag">Only some students</span></h3><p class="meta">UFCW Canada · Grade 12</p></div>
   <div><p class="amt">$1,000</p><p class="when open">Due September 30, 2027</p></div>
-</a></div></div><div class="group"><h2>Coming up <small class="fine">(9)</small></h2><p>Dates based on last year's deadline. Check the official page before you plan around them.</p><div class="list"><a class="row" href="/scholarships/horatio-alger-canadian-scholarship/">
+</a></div></div><div class="group"><h2>Coming up <small class="fine">(10)</small></h2><p>Dates based on last year's deadline. Check the official page before you plan around them.</p><div class="list"><a class="row" href="/scholarships/horatio-alger-canadian-scholarship/">
   <div><h3>Horatio Alger Canadian Scholarship<span class="tag ca">Canada-wide</span><span class="tag">Only some students</span></h3><p class="meta">Horatio Alger Association of Canada · Grade 11</p></div>
   <div><p class="amt">Up to $25,000</p><p class="when">Expected March 2027 (not confirmed)</p></div>
+</a><a class="row" href="/scholarships/outstanding-youth-achievement-award/">
+  <div><h3>Outstanding Youth Achievement Award</h3><p class="meta">Government of Yukon Youth Directorate and Office of the Commissioner · Grades 10 to 12</p></div>
+  <div><p class="amt">$250 + poster</p><p class="when">Expected May 2027 (not confirmed)</p></div>
 </a><a class="row" href="/scholarships/canada-wide-science-fair-awards/">
   <div><h3>Canada-Wide Science Fair Awards<span class="tag ca">Canada-wide</span><span class="tag">Only some students</span></h3><p class="meta">Youth Science Canada · Grades 9 to 12</p></div>
   <div><p class="amt">Medals + scholarships</p><p class="when">Expected May 2027 (not confirmed)</p></div>
@@ -248,6 +248,7 @@
       <option value="other">Other</option>
     </select>
     <label class="news-check"><input id="news-ok" type="checkbox"> <span>I'm 14 or older, and I'd like Ascea news by email. I can unsubscribe at any time. See our <a href="/privacy/">Privacy Policy</a>.</span></label>
+    <div style="position:absolute;left:-9999px" aria-hidden="true"><label>Leave this empty <input id="news-website" type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
     <button class="btn" type="submit">Subscribe</button>
     <p class="news-msg" id="news-msg" aria-live="polite"></p>
   </form>
@@ -317,6 +318,7 @@
     var FN = 'https://hqeqjjkrgjxywkivdsjw.supabase.co/functions/v1/newsletter';
     var KEY = 'sb_publishable_VtbGrXD8eGUiy6iDlAEWnA_9Ob72zd3'; // public key, safe to publish
     var msg = document.getElementById('news-msg');
+    var opened = Date.now(); // the server ignores forms sent within seconds of opening (bots)
     function say(t, bad) { msg.textContent = t; msg.className = 'news-msg' + (bad ? ' bad' : ''); }
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -325,7 +327,8 @@
       if (!document.getElementById('news-ok').checked) return say('Please tick the box to say you’re 14 or older and want our emails.', true);
       var btn = form.querySelector('button'); btn.disabled = true; say('Sending…');
       fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY },
-        body: JSON.stringify({ action: 'subscribe', email: email, role: document.getElementById('news-role').value, age14: true }) })
+        body: JSON.stringify({ action: 'subscribe', email: email, role: document.getElementById('news-role').value, age14: true,
+          website: document.getElementById('news-website').value, open_ms: Date.now() - opened }) })
         .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
         .then(function (res) {
           btn.disabled = false;

@@ -140,7 +140,7 @@
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/scholarships/">Scholarships</a><span aria-hidden="true">›</span><a href="/scholarships/british-columbia/">British Columbia</a><span aria-hidden="true">›</span><span>Pathway to Teacher Education Scholarship</span></nav>
     <h1>Pathway to Teacher Education Scholarship</h1>
-    <p class="org">From BC Ministry of Education and Child Care</p><div class="facts-grid"><div class="fact "><p class="k">Award</p><p class="v">$5,000 voucher</p><p class="s">20 a year</p></div><div class="fact open"><p class="k">Deadline</p><p class="v">February 16, 2027</p><p class="s">57 days left</p></div><div class="fact "><p class="k">Who can apply</p><p class="v">Grade 12</p><p class="s">British Columbia</p></div><div class="fact "><p class="k">How you apply</p><p class="v">Essay</p><p class="s">About 10 hours of work</p></div></div>
+    <p class="org">From BC Ministry of Education and Child Care</p><div class="facts-grid"><div class="fact "><p class="k">Award</p><p class="v">$5,000 voucher</p><p class="s">20 a year</p></div><div class="fact open"><p class="k">Deadline</p><p class="v">February 16, 2027</p><p class="s">56 days left</p></div><div class="fact "><p class="k">Who can apply</p><p class="v">Grade 12</p><p class="s">British Columbia</p></div><div class="fact "><p class="k">How you apply</p><p class="v">Essay</p><p class="s">About 10 hours of work</p></div></div>
   </div>
 </section><section class="sch-body light">
   <div class="wrap cols">
@@ -153,12 +153,12 @@
 </a><a class="row" href="/scholarships/schulich-leader-scholarships/">
   <div><h3>Schulich Leader Scholarships<span class="tag ca">Canada-wide</span></h3><p class="meta">Schulich Foundation · Grade 12</p></div>
   <div><p class="amt">$100,000 to $120,000</p><p class="when open">Due January 27, 2027</p></div>
+</a><a class="row" href="/scholarships/cmolik-foundation-undergraduate-scholarship/">
+  <div><h3>Cmolik Foundation Undergraduate Scholarship<span class="tag">Only some students</span></h3><p class="meta">The Cmolik Foundation · Grade 12</p></div>
+  <div><p class="amt">Up to $60,000 over 5 yrs</p><p class="when open">Due February 7, 2027</p></div>
 </a><a class="row" href="/scholarships/occasus-high-school-creative-writing-contest/">
   <div><h3>Occasus High School Creative Writing Contest<span class="tag ca">Canada-wide</span></h3><p class="meta">Western University, Writing Studies · Grades 9 to 12</p></div>
   <div><p class="amt">$100 + publication</p><p class="when open">Due February 12, 2027</p></div>
-</a><a class="row" href="/scholarships/okanagan-short-story-contest-high-school-category/">
-  <div><h3>Okanagan Short Story Contest (High School Category)<span class="tag">Only some students</span></h3><p class="meta">UBC Okanagan Faculty of Creative and Critical Studies (co-sponsored by the Central Okanagan Foundation) · Grades 9 to 12</p></div>
-  <div><p class="amt">$200</p><p class="when open">Due February 12, 2027</p></div>
 </a></div></div><div class="fine-print">
   <p>Ascea is not connected to BC Ministry of Education and Child Care, and you apply on its own website, not through Ascea. We read the official page and sum it up in plain words; the official page always has the final say.</p>
   <p>See something wrong or out of date? <a href="mailto:hello@ascea.ca?subject=Mistake%20on%20Pathway%20to%20Teacher%20Education%20Scholarship">Report a mistake</a> · <a href="/scholarships/how-we-check/">How we check scholarships</a></p>
@@ -197,6 +197,7 @@
       <option value="other">Other</option>
     </select>
     <label class="news-check"><input id="news-ok" type="checkbox"> <span>I'm 14 or older, and I'd like Ascea news by email. I can unsubscribe at any time. See our <a href="/privacy/">Privacy Policy</a>.</span></label>
+    <div style="position:absolute;left:-9999px" aria-hidden="true"><label>Leave this empty <input id="news-website" type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
     <button class="btn" type="submit">Subscribe</button>
     <p class="news-msg" id="news-msg" aria-live="polite"></p>
   </form>
@@ -267,6 +268,7 @@
     var FN = 'https://hqeqjjkrgjxywkivdsjw.supabase.co/functions/v1/newsletter';
     var KEY = 'sb_publishable_VtbGrXD8eGUiy6iDlAEWnA_9Ob72zd3'; // public key, safe to publish
     var msg = document.getElementById('news-msg');
+    var opened = Date.now(); // the server ignores forms sent within seconds of opening (bots)
     function say(t, bad) { msg.textContent = t; msg.className = 'news-msg' + (bad ? ' bad' : ''); }
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -275,7 +277,8 @@
       if (!document.getElementById('news-ok').checked) return say('Please tick the box to say you’re 14 or older and want our emails.', true);
       var btn = form.querySelector('button'); btn.disabled = true; say('Sending…');
       fetch(FN, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: KEY },
-        body: JSON.stringify({ action: 'subscribe', email: email, role: document.getElementById('news-role').value, age14: true }) })
+        body: JSON.stringify({ action: 'subscribe', email: email, role: document.getElementById('news-role').value, age14: true,
+          website: document.getElementById('news-website').value, open_ms: Date.now() - opened }) })
         .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
         .then(function (res) {
           btn.disabled = false;
